@@ -230,6 +230,90 @@ h2 {
   margin-top: 0.75rem;
 }
 
+.experience,
+.projects {
+  margin-top: 20px;
+}
+
+.experience-list {
+  display: grid;
+  gap: 20px;
+  padding: 4px 16px 8px;
+}
+
+.experience-copy {
+  min-width: 0;
+}
+
+.experience-entry {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  column-gap: 24px;
+  align-items: start;
+}
+
+.experience-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 100px;
+}
+
+.experience-logo img {
+  display: block;
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+}
+
+.experience-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 16px;
+}
+
+.experience-header h3,
+.project-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.entry-date,
+.entry-role {
+  margin: 0.16rem 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.experience-details {
+  margin: 0.6rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.experience-details li + li {
+  margin-top: 0.35rem;
+}
+
+.project-figure {
+  margin: 0;
+}
+
+.project-figure .publication-media {
+  margin-bottom: 4px;
+}
+
+.project-figure figcaption {
+  padding: 0 8px 12px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
 footer {
   padding: 24px 16px 36px;
   color: var(--muted);
@@ -299,6 +383,25 @@ footer {
   .summary {
     margin-top: 0.6rem;
   }
+
+  .experience-list {
+    padding: 0 20px 8px;
+  }
+
+  .experience-entry {
+    grid-template-columns: 64px minmax(0, 1fr);
+    column-gap: 16px;
+  }
+
+  .experience-logo {
+    width: 64px;
+    height: 72px;
+  }
+
+  .experience-logo img {
+    width: 60px;
+    height: 60px;
+  }
 }
 
 @media (max-width: 430px) {
@@ -316,5 +419,10 @@ footer {
 
   .publication-copy {
     padding: 0;
+  }
+
+  .experience-entry {
+    grid-template-columns: 1fr;
+    row-gap: 8px;
   }
 }

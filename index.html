@@ -15,7 +15,7 @@
       content="Research on generalizable visual representations, language grounding, and open and dynamic environments."
     >
     <link rel="canonical" href="https://dmucby.github.io/">
-    <link rel="stylesheet" href="stylesheet.css?v=20260902-2">
+    <link rel="stylesheet" href="stylesheet.css?v=20260906-1">
     <title>Boyu Cai</title>
   </head>
 
@@ -254,6 +254,86 @@
             </div>
           </article>
         </div>
+      </section>
+
+      <section class="experience" aria-labelledby="experience-heading">
+        <div class="section-intro">
+          <h2 id="experience-heading">Experience</h2>
+        </div>
+
+        <div class="experience-list">
+          <article class="experience-entry">
+            <div class="experience-logo">
+              <img src="images/experience/cybopal.svg" alt="CyboPal logo" width="98" height="101" loading="lazy">
+            </div>
+            <div class="experience-copy">
+              <div class="experience-header">
+                <h3>CyboPal</h3>
+                <p class="entry-date"><time datetime="2026-04">Apr. 2026</time> &ndash; <time datetime="2026-07">Jul. 2026</time></p>
+              </div>
+              <p class="entry-role">Research Intern</p>
+              <ul class="experience-details">
+                <li>Studied instruction following and out-of-distribution generalization in vision-language-action (VLA) models, using language-anchored action queries to strengthen semantic grounding.</li>
+                <li>Built a dual-arm real-robot evaluation benchmark and supported robot-client testing and teleoperation data-collection pipelines.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="experience-entry">
+            <div class="experience-logo">
+              <img src="images/experience/casia.jpg" alt="CASIA logo" width="238" height="236" loading="lazy">
+            </div>
+            <div class="experience-copy">
+              <div class="experience-header">
+                <h3>Institute of Automation, Chinese Academy of Sciences (CASIA)</h3>
+                <p class="entry-date"><time datetime="2023-12">Dec. 2023</time> &ndash; <time datetime="2024-09">Sep. 2024</time></p>
+              </div>
+              <p class="entry-role">Research Intern</p>
+              <ul class="experience-details">
+                <li>Conducted open-vocabulary detection research in a CASIA&ndash;Alibaba collaboration, including data construction, model development, and training.</li>
+                <li>Adapted models to MMDetection and explored hard-negative category sampling to improve open-vocabulary recognition.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="projects" aria-labelledby="projects-heading">
+        <div class="section-intro">
+          <h2 id="projects-heading">Projects</h2>
+        </div>
+
+        <article class="publication project">
+          <figure class="project-figure">
+            <a class="publication-media" href="images/projects/p4-ddos-architecture.png" aria-label="View the full-size DDSS system architecture">
+              <img
+                src="images/projects/p4-ddos-architecture.png"
+                alt="DDSS system architecture: an SDN controller manages dynamic scrubbing policies, P4 programmable switches, and traffic-scrubbing virtual network functions"
+                width="1020"
+                height="665"
+                loading="lazy"
+              >
+            </a>
+            <figcaption>System architecture &middot; Report, Fig. 4</figcaption>
+          </figure>
+          <div class="publication-copy">
+            <h3 class="project-title"><a href="https://github.com/dmucby/P4-Defense">DDSS: Dynamic DDoS Traffic Scrubbing System</a></h3>
+            <p class="entry-role">P4-DDOS &middot; <time datetime="2021-09">Sep. 2021</time> &ndash; <time datetime="2023-06">Jun. 2023</time></p>
+            <p class="paper-links">
+              <a href="https://github.com/dmucby/P4-Defense">code</a>
+              <span aria-hidden="true">/</span>
+              <a href="https://github.com/dmucby/P4-Defense/blob/master/DDSS/README.md">project details</a>
+              <span aria-hidden="true">/</span>
+              <a href="images/projects/p4-ddos-architecture.png">architecture</a>
+            </p>
+            <p class="summary">
+              A dynamic traffic-scrubbing system combining P4-programmable switches with virtual
+              network functions. An SDN controller periodically updates scrubbing rules using
+              moving-target defense, with game-theoretic analysis guiding policy selection.
+              Implemented and evaluated with P4Runtime, BMv2, Mininet, and DPDK-based scrubbing functions.
+            </p>
+          </div>
+        </article>
       </section>
 
       <footer>
