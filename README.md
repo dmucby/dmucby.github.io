@@ -4,6 +4,10 @@ Source for [dmucby.github.io](https://dmucby.github.io/), a lightweight static a
 
 The layout is inspired by [Jon Barron's academic homepage](https://jonbarron.info/). Publication metadata and thumbnails are sourced from the corresponding papers and official publication pages.
 
+## Project pages
+
+- [SPAR](https://dmucby.github.io/projects/SPAR/): source, styles, figures, and paired rendering/semantic videos live in `projects/SPAR/`. The [model code](https://github.com/dmucby/SPAR) is maintained separately.
+
 ## Publication assets
 
 - `spar.png`: Fig. 1 teaser from the [SPAR paper](https://arxiv.org/abs/2608.29177).
