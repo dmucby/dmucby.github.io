@@ -206,14 +206,19 @@ h2 {
 }
 
 .lance-video {
+  opacity: 0;
   visibility: hidden;
+  transition: opacity 240ms ease, visibility 0s linear 240ms;
 }
 
 .lance-teaser {
   border: 0;
   padding: 0;
-  background: transparent;
+  background: #fff;
   cursor: pointer;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 240ms ease, visibility 0s;
 }
 
 .lance-teaser:focus-visible {
@@ -222,16 +227,27 @@ h2 {
 }
 
 .lance-media[data-state="video"] .lance-video {
+  opacity: 1;
   visibility: visible;
+  transition: opacity 240ms ease, visibility 0s;
 }
 
-.lance-teaser[hidden],
-.lance-demo [hidden] {
-  display: none;
+.lance-media[data-state="video"] .lance-teaser {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 240ms ease, visibility 0s linear 240ms;
 }
 
 .publication:hover .lance-media img {
   transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lance-media[data-state] .lance-video,
+  .lance-media[data-state] .lance-teaser {
+    transition: none;
+  }
 }
 
 .paper-title {
