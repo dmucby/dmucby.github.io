@@ -10,7 +10,7 @@ The layout is inspired by [Jon Barron's academic homepage](https://jonbarron.inf
 
 ## Publication assets
 
-- `lance.png`: the LANCE paper teaser. The homepage shows it for two visible seconds before playing the muted [real-robot demo](videos/lance-recovery-2.5x.mp4). Playback runs once, then returns to the teaser; play/pause, replay, and teaser controls are provided. Reduced-motion visitors get manual playback. See [video editing notes](videos/README.md).
+- `lance.png`: the LANCE paper teaser. Hovering over it plays the muted [real-robot demo](videos/lance-recovery-2.5x.mp4); touch and keyboard users can activate the image. The final video frame remains visible for ten seconds after playback, then the teaser returns. See [video editing notes](videos/README.md).
 - `spar.png`: Fig. 1 teaser from the [SPAR paper](https://arxiv.org/abs/2608.29177).
 - `sra-det.png`: Fig. 2 method overview from the [official CVF paper](https://openaccess.thecvf.com/content/CVPR2026/html/Yang_SRA-Det_Learning_Omni-Grained_Open-Vocabulary_Detection_Beyond_Category_Names_CVPR_2026_paper.html).
 - `tre.png`: Fig. 2 method overview from the [official CVF paper](https://openaccess.thecvf.com/content/CVPR2026/html/Liu_Temporal_Representation_Enhancement_TRE_Learning_to_Forget_Dominant_Patterns_for_CVPR_2026_paper.html).

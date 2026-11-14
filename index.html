@@ -15,8 +15,8 @@
       content="Research on generalizable visual representations, language grounding, and open and dynamic environments."
     >
     <link rel="canonical" href="https://dmucby.github.io/">
-    <link rel="stylesheet" href="stylesheet.css?v=20261114-lance">
-    <script src="scripts/lance-demo.js?v=20261114-1" defer></script>
+    <link rel="stylesheet" href="stylesheet.css?v=20261114-lance-hover">
+    <script src="scripts/lance-demo.js?v=20261114-hover" defer></script>
     <title>Boyu Cai</title>
   </head>
 
@@ -91,26 +91,16 @@
                   width="960" height="540"
                   muted playsinline controls preload="none"
                   aria-label="LANCE robot demo at 2.5 times speed: reach, grasp the wrong object, put it down, and grasp the correct object"
-                  aria-describedby="lance-demo-caption"
                   tabindex="-1"
                 ></video>
-                <a class="lance-teaser" href="images/publications/lance.png" aria-label="View the full-size LANCE teaser">
+                <button type="button" class="lance-teaser" aria-label="Play the LANCE robot demonstration" aria-controls="lance-video">
                   <img
                     src="images/publications/lance.png"
                     alt="LANCE teaser showing language-guided visual evidence selection and real-robot skill composition"
                     width="1404" height="675"
                   >
-                </a>
+                </button>
               </div>
-              <figcaption id="lance-demo-caption">
-                <span class="lance-demo-controls" hidden>
-                  <button type="button" class="lance-play" aria-controls="lance-video">Play demo</button>
-                  <span aria-hidden="true">/</span>
-                  <button type="button" class="lance-show-teaser" aria-controls="lance-video">Teaser</button>
-                </span>
-                <span class="lance-demo-note">Grasp &rarr; put back &rarr; re-grasp &middot; 2.5&times;</span>
-                <span class="lance-demo-error" role="status" hidden>Video unavailable. <a href="videos/lance-recovery-2.5x.mp4">Open MP4</a></span>
-              </figcaption>
             </figure>
             <div class="publication-copy">
               <a class="paper-title" href="papers/LANCE.pdf">

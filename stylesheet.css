@@ -194,7 +194,6 @@ h2 {
 
 .lance-media {
   position: relative;
-  margin-bottom: 4px;
 }
 
 .lance-video,
@@ -210,6 +209,18 @@ h2 {
   visibility: hidden;
 }
 
+.lance-teaser {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.lance-teaser:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: -3px;
+}
+
 .lance-media[data-state="video"] .lance-video {
   visibility: visible;
 }
@@ -221,46 +232,6 @@ h2 {
 
 .publication:hover .lance-media img {
   transform: none;
-}
-
-.lance-demo figcaption {
-  padding: 0 8px 12px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.5;
-  text-align: center;
-}
-
-.lance-demo-controls {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 0 6px;
-}
-
-.lance-demo button {
-  border: 0;
-  padding: 5px 2px;
-  color: var(--link);
-  background: transparent;
-  font: inherit;
-  cursor: pointer;
-}
-
-.lance-demo button:hover,
-.lance-demo button:focus-visible {
-  color: var(--link-hover);
-}
-
-.lance-demo button:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
-}
-
-.lance-demo-note,
-.lance-demo-error {
-  display: block;
 }
 
 .paper-title {
@@ -471,11 +442,6 @@ footer {
     height: auto;
     aspect-ratio: 16 / 9;
     margin: 0 auto 4px;
-  }
-
-  .lance-demo button {
-    min-height: 44px;
-    padding: 8px;
   }
 
   .summary {

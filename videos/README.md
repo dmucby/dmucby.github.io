@@ -14,4 +14,4 @@ ffmpeg -ss 1.5 -t 33.5 -i /path/to/抓错后放下.mp4 \
   videos/lance-recovery-2.5x.mp4
 ```
 
-The original capture is kept outside the website repository. `scripts/lance-demo.js` loads the edited video only after the teaser has been visible for two seconds or a visitor presses Play. It pauses playback off screen, respects reduced motion, and keeps the teaser and direct MP4 link available when autoplay is blocked or JavaScript is disabled.
+The original capture is kept outside the website repository. `scripts/lance-demo.js` initially shows the teaser and loads the edited video when a visitor hovers over it, taps it, or activates it with the keyboard. After playback completes, it holds the final frame for ten seconds before restoring the teaser. There is no caption or button row below the image. If loading or playback fails, the teaser stays visible; the direct MP4 link remains available beside the paper link.
