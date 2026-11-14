@@ -1,0 +1,86 @@
+{
+  "source": "lance-recovery-2.5x.mp4",
+  "output": "lance-recovery-captioned-2.5x.mp4",
+  "final_hold_seconds": 2.0,
+  "instruction_note": "English task description inferred from the visible tape grasp and the paper's tape pick-and-place task; replace with the author's exact wording when available.",
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 2.6,
+      "label": "TASK INSTRUCTION",
+      "title": "Pick up the tape",
+      "detail": "and place it in the pencil case.",
+      "color": "75D6FF"
+    },
+    {
+      "start": 2.6,
+      "end": 6.2,
+      "label": "01  /  INITIAL GRASP",
+      "title": "Wrong object: red marker",
+      "detail": "The grasp does not match the instruction.",
+      "color": "FFB26B"
+    },
+    {
+      "start": 6.2,
+      "end": 9.0,
+      "label": "02  /  SELF-CORRECTION",
+      "title": "Lets go of the wrong object",
+      "detail": "Releases the red marker, then tries again.",
+      "color": "FFD370"
+    },
+    {
+      "start": 9.0,
+      "end": 12.9,
+      "label": "03  /  RE-SELECTING THE TARGET",
+      "title": "Reaching for the tape",
+      "detail": "The gripper returns to the instructed object.",
+      "color": "75D6FF"
+    },
+    {
+      "start": 12.9,
+      "end": 15.47,
+      "label": "04  /  CORRECT GRASP",
+      "title": "Correct object: tape",
+      "detail": "Grasps and lifts the instructed object.",
+      "color": "8DE0AD"
+    }
+  ],
+  "callouts": [
+    {
+      "start": 0.0,
+      "end": 2.0,
+      "label": "TARGET: TAPE",
+      "color": "8DE0AD",
+      "box": [438, 280, 64, 52],
+      "keyframes": [[0.0, 437, 286, 58, 44], [1.0, 427, 320, 60, 42], [2.0, 430, 340, 60, 42]],
+      "label_position": [720, 205]
+    },
+    {
+      "start": 3.0,
+      "end": 6.0,
+      "label": "RED MARKER",
+      "color": "FFB26B",
+      "track": "red_marker",
+      "box": [438, 330, 102, 88],
+      "label_position": [730, 220]
+    },
+    {
+      "start": 6.5,
+      "end": 8.8,
+      "label": "RELEASED",
+      "color": "FFD370",
+      "track": "red_marker",
+      "box": [428, 350, 92, 115],
+      "label_position": [730, 220]
+    },
+    {
+      "start": 13.43,
+      "end": 15.47,
+      "label": "CORRECT TARGET",
+      "color": "8DE0AD",
+      "fade": false,
+      "box": [467, 250, 70, 55],
+      "label_position": [740, 205]
+    }
+  ]
+}
