@@ -187,6 +187,82 @@ h2 {
   min-width: 0;
 }
 
+.lance-demo {
+  margin: 0;
+  min-width: 0;
+}
+
+.lance-media {
+  position: relative;
+  margin-bottom: 4px;
+}
+
+.lance-video,
+.lance-teaser {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.lance-video {
+  visibility: hidden;
+}
+
+.lance-media[data-state="video"] .lance-video {
+  visibility: visible;
+}
+
+.lance-teaser[hidden],
+.lance-demo [hidden] {
+  display: none;
+}
+
+.publication:hover .lance-media img {
+  transform: none;
+}
+
+.lance-demo figcaption {
+  padding: 0 8px 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.lance-demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0 6px;
+}
+
+.lance-demo button {
+  border: 0;
+  padding: 5px 2px;
+  color: var(--link);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.lance-demo button:hover,
+.lance-demo button:focus-visible {
+  color: var(--link-hover);
+}
+
+.lance-demo button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.lance-demo-note,
+.lance-demo-error {
+  display: block;
+}
+
 .paper-title {
   font-weight: 700;
 }
@@ -378,6 +454,28 @@ footer {
 
   .publication-copy {
     padding: 10px 14px 10px 6px;
+  }
+
+  #lance {
+    grid-template-columns: 1fr;
+    padding: 18px 20px;
+  }
+
+  #lance .publication-copy {
+    padding: 0;
+  }
+
+  #lance .lance-media {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin: 0 auto 4px;
+  }
+
+  .lance-demo button {
+    min-height: 44px;
+    padding: 8px;
   }
 
   .summary {
