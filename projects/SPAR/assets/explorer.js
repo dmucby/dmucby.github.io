@@ -77,12 +77,18 @@
   }
   function startPlay() {
     const mode = $('display').value, v = (mode==='compare'||mode==='rgb') && prepareVideo();
-    if (!v || renderedFrame===null) { if (renderedFrame===null) draw(); startAtlas(); return; }
+    if (!v || renderedFrame===null || (scene.noVideoSeek && renderedFrame!==0)) {
+      if (renderedFrame===null) draw();
+      startAtlas(); return;
+    }
     const owner = scene, first = renderedFrame, run = stream = {video:v, callback:null, ready:false};
     $('play').textContent='Pause';
-    const fallback = () => {
+    const fallback = (seekOnly = false) => {
       if (stream!==run) return;
-      stop(); owner.videoFailed=true; startAtlas();
+      stop();
+      if (seekOnly === true) owner.noVideoSeek=true;
+      else owner.videoFailed=true;
+      startAtlas();
     };
     const begin = () => {
       if (stream!==run) return;
@@ -94,7 +100,7 @@
           const frame=Math.min(count-1,Math.round(meta.mediaTime*fps));
           // Hosts without byte ranges may ignore a seek. Keep the user's frame.
           if (!run.ready && Math.min((frame-first+count)%count,(first-frame+count)%count)>3) {
-            fallback(); return;
+            fallback(true); return;
           }
           paintVideo(v); run.ready=true;
           publish(frame,'Scene '+scene.id+', frame '+(frame+1)+' of '+count+', '+$('display').selectedOptions[0].textContent);
@@ -123,7 +129,6 @@
     }
   }
   function compareMasks() {
-    if (!$('mask-compare').open) return;
     for (const fig of $('mask-compare').querySelectorAll('[data-layer]')) {
       fig.querySelector('img').src=dir()+fig.dataset.layer+'.webp';
     }
@@ -222,24 +227,50 @@
     $('score-key').hidden=$('query-control').hidden || !$('query').value;
     document.querySelector('.label-key').hidden = m==='rgb' || compare || Boolean($('query').value);
     $('mode-note').textContent = compare ? ('Left: WildRayZer. Right: SPAR. '+featured[scene.id].detail).trim() :
-      m==='rgb' ? 'Drag to change view.' :
+      m==='rgb' ? 'Use the slider to change view.' :
       'Choose a label to highlight it.';
     draw();
   }
+  const sixFrames = [3,5,8,11,14,16];
+  function still(fig, name, description) {
+    const im = new Image(256,256);
+    im.alt = description; im.src = 'assets/six-28/'+name+'.png';
+    fig.querySelector('img')?.remove();
+    fig.append(im);
+  }
+  function sixTarget() {
+    const range = $('six-frame'), i = Number(range.value), frame = sixFrames[i];
+    const text = 'Frame '+frame+' ('+(i+1)+' of 6)';
+    range.setAttribute('aria-valuetext',text); $('six-counter').value = text;
+    for (const fig of $('measured').querySelectorAll('[data-target]'))
+      still(fig,frame+'-'+fig.dataset.target,fig.querySelector('figcaption').textContent+', dataset frame '+frame);
+  }
+  function sixInputs() {
+    const layer = $('six-mask');
+    for (const fig of $('measured').querySelectorAll('[data-input]'))
+      still(fig,'input-'+fig.dataset.input+'-'+layer.value,'Input frame '+fig.dataset.input+', overlay: '+layer.selectedOptions[0].textContent);
+  }
+  $('six-frame').oninput = sixTarget; $('six-mask').onchange = sixInputs;
   function choose(s) {
     stop();
     if (scene?.video) {
       const v=scene.video; v.onerror=null; v.onloadedmetadata=null; v.removeAttribute('src'); v.load();
     }
     const selected = scene = {id:s, poses:null};
+    for (const btn of tabs) btn.setAttribute('aria-pressed', String(btn.dataset.scene===s));
+    $('trajectory').hidden = s==='28'; $('measured').hidden = s!=='28';
+    if (s==='28') {
+      pending = null;
+      sixTarget(); sixInputs();
+      return;
+    }
     renderedFrame = null; cache.clear();
     track.replaceChildren(); track.setAttribute('aria-label', 'Camera path loading');
     ctx.clearRect(0,0,256,256); delete canvas.dataset.frame;
     canvas.setAttribute('aria-label', 'Scene '+s+', no frame displayed');
     setSlider(featured[s].start); counter.value = '- / '+count;
-    $('display').value = 'compare'; $('wipe').value = 50;
+    $('wipe').value = 50;
     status.textContent = 'Loading scene '+s+'...';
-    for (const btn of tabs) btn.setAttribute('aria-pressed', String(btn.dataset.scene===s));
     $('query').replaceChildren(new Option('All labels',''),...featured[s].labels.map(n=>new Option(n,n)));
     mask(); compareMasks(); updateMode();
     fetch(dir()+'track.json?v=2').then(r=>{if(!r.ok) throw Error();return r.json()}).then(data=>{
@@ -254,7 +285,6 @@
   slider.oninput=()=>{stop();setSlider(Number(slider.value));draw();};
   $('display').onchange=()=>{stop();updateMode();};
   $('query').onchange=updateMode; $('mask').onchange=mask;
-  $('mask-compare').ontoggle=compareMasks;
   $('blend').oninput=()=>draw();
   $('wipe').oninput=()=>{ if (stream?.ready) paintVideo(stream.video); else if (!stream) draw(); };
   function wipe(e) {
@@ -262,8 +292,26 @@
     const box=canvas.getBoundingClientRect();
     $('wipe').value=Math.max(0,Math.min(100,(e.clientX-box.left)*100/box.width));$('wipe').oninput();
   }
-  canvas.onpointerdown=e=>{if($('display').value==='compare'){canvas.setPointerCapture(e.pointerId);wipe(e);}};
-  canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))wipe(e);};
+  let gesture=null;
+  canvas.onpointerdown=e=>{
+    if ($('display').value!=='compare' || !e.isPrimary || e.button!==0) return;
+    gesture={id:e.pointerId, x:e.clientX, y:e.clientY, drag:e.pointerType==='mouse'};
+    if (gesture.drag) { canvas.setPointerCapture(e.pointerId); wipe(e); }
+  };
+  canvas.onpointermove=e=>{
+    if (!gesture || gesture.id!==e.pointerId) return;
+    if (!gesture.drag) {
+      const dx=Math.abs(e.clientX-gesture.x), dy=Math.abs(e.clientY-gesture.y);
+      if (Math.max(dx,dy)<7) return;
+      if (dy>=dx) { gesture=null; return; }
+      gesture.drag=true; canvas.setPointerCapture(e.pointerId);
+    }
+    wipe(e);
+  };
+  canvas.onpointerup=e=>{
+    if (gesture?.id===e.pointerId) { wipe(e); gesture=null; }
+  };
+  canvas.onpointercancel=canvas.onlostpointercapture=()=>{gesture=null;};
   canvas.setAttribute('role','img');
   counter.setAttribute('aria-live','off'); // Playback updates this output up to 24 times a second.
   $('play').setAttribute('aria-controls','view frame');
@@ -276,7 +324,15 @@
     startPlay();
   };
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
-  const walkthrough=document.querySelector('.walkthrough');
-  walkthrough.addEventListener('toggle',()=>{if(!walkthrough.open) walkthrough.querySelector('video').pause();});
-  choose(document.querySelector('[data-scene][aria-pressed="true"]').dataset.scene);
+  const initialize = () => {
+    if (!scene) choose(document.querySelector('[data-scene][aria-pressed="true"]').dataset.scene);
+  };
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      initialize();
+    }, {rootMargin:'500px 0px'});
+    observer.observe(document.querySelector('.scene-tabs'));
+  } else initialize();
 })();

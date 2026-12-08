@@ -1,0 +1,71 @@
+{
+  "protocol": "2 context / 6 target; unrefined context-view motion probabilities",
+  "exporter_commit": "22a835a635bf04d9c148db2dd5d0e5a84492625a",
+  "scenes": [
+    {
+      "clip": "ATLP4G25f_E_clip0050",
+      "frames": [
+        0,
+        19
+      ],
+      "source_sha256": {
+        "input/context_view_00.png": "c69b4a6e42670e33e24de95a0f876e3b960e900f31f442961c130d40f6c48faf",
+        "mask/pred_context_view_00.npy": "4978556ce60ba5ecfa4b3f0e0e36281935902a6db5152c1614e3d06f4018e469",
+        "input/context_view_01.png": "ff8b91b27dd643089cea4094bb1ddd593ad9dadf1705af79723c958e1b4af7d7",
+        "mask/pred_context_view_01.npy": "62ef605570e247218cd2c8eac277279c383faa91fc07a6e249c19681831d5391"
+      },
+      "asset_sha256": {
+        "../six-28/input-0-wildrayzer_overlay.png": "0b8996724a874723e54c69ca2be2e83c36bcc4ccc42bd07f324320d05094c371",
+        "../six-28/input-19-wildrayzer_overlay.png": "05aa2d2b418be1c9a8b1bff8b93e33d5f3b1669bb1e6503d68e6aa0909a70423"
+      }
+    },
+    {
+      "clip": "NopMmeiQt04_clip0059",
+      "frames": [
+        0,
+        19
+      ],
+      "source_sha256": {
+        "input/context_view_00.png": "1905c0a1c83d5797a6b08ee765db8341a1c7fd1120a565d86917fa60b3c6c0f4",
+        "mask/pred_context_view_00.npy": "580566f4773a2b128a3c468036587c4f6283b9312cddefda61f49e97a4e76ea6",
+        "input/context_view_01.png": "e02aa009ae001537e05675c964ee51a9223d354abffd24597f5fc396f5c32f86",
+        "mask/pred_context_view_01.npy": "525875d79574779d7399627b98629678afe776c3cb67b3e63d29d08667898c59"
+      },
+      "asset_sha256": {
+        "scene-24/wild-mask.webp": "7aaac855951098e2d235d1bbca6f034a00175f354cdf80bdc541b27ea5278438"
+      }
+    },
+    {
+      "clip": "BICbJxqjuyc_clip0023",
+      "frames": [
+        0,
+        19
+      ],
+      "source_sha256": {
+        "input/context_view_00.png": "1f1ac45f7ebecf6f0bf98db8f74839a8009b6f5303c7b71d0d072f236fda9801",
+        "mask/pred_context_view_00.npy": "d0dc953c9219664ef2e725fd187c0615dc88e15c8c72b6ed015f1d1a98596cdf",
+        "input/context_view_01.png": "84cf7f6ae3e3d61fc20c3fd6c5d00744729872dd3170a627c342935c7a742e13",
+        "mask/pred_context_view_01.npy": "0fb2b6a417b2b7ef3a845fa32256c8c197cb47c826b63808d995423d1e554dd4"
+      },
+      "asset_sha256": {
+        "scene-25/wild-mask.webp": "a05f7b07f7e2b3c8f75683b78445bf5f21ba6c995995fcade2ad5785df9d4737"
+      }
+    },
+    {
+      "clip": "6B0ieZl8p-8_clip0018",
+      "frames": [
+        0,
+        19
+      ],
+      "source_sha256": {
+        "input/context_view_00.png": "f271f8335be26dba401e153674239f8fb86ead146dd843b958b9d7973a127869",
+        "mask/pred_context_view_00.npy": "ce08fd96c7af6eea37b98836f753a49bbdd508fa2f3351d5f393de9dd51e3dc2",
+        "input/context_view_01.png": "35daccb3447d5a042d22d2483efa8f57a63c7b8c0478bed69099468fac57196d",
+        "mask/pred_context_view_01.npy": "6bcec8a3b4da4c70128a72d1d91a8b161a2b891616dd59b9169339f83aa3de78"
+      },
+      "asset_sha256": {
+        "scene-26/wild-mask.webp": "f8d7f8d47fe795b92ce3ca05f4a33d3fd3b09a63a1795ad80e408a2a3de3b88b"
+      }
+    }
+  ]
+}
