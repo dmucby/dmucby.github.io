@@ -13,8 +13,8 @@
   <link rel="canonical" href="https://dmucby.github.io/projects/SPAR/">
   <title>Dynamic-Robust Photometric-Semantic Reconstruction</title>
   <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/explorer.css?v=8">
-  <script src="assets/explorer.js?v=8" defer></script>
+  <link rel="stylesheet" href="assets/explorer.css?v=9">
+  <script src="assets/explorer.js?v=9" defer></script>
 </head>
 <body>
   <main>
@@ -127,28 +127,12 @@
       <h2>D-RE10K Scene Explorer</h2>
       <h3 class="feature-title">Interactive scenes</h3>
       <div class="scene-tabs" role="group" aria-label="Featured scenes">
-        <button type="button" data-scene="28" data-start="0" data-labels="" aria-pressed="true"><img src="assets/six-28/3-spar-raw.png" alt="" width="60" height="60" loading="lazy">Teaser living room</button>
+        <button type="button" data-scene="23" data-start="0" data-labels="Table,Window,Floor" aria-pressed="true"><img src="assets/explorer/scene-23/preview.webp" alt="" width="60" height="60" loading="lazy">Fireplace lounge</button>
         <button type="button" data-scene="24" data-start="87" data-labels="Wall,Floor,Person" aria-pressed="false"><img src="assets/explorer/scene-24/preview.webp" alt="" width="60" height="60" loading="lazy">Indoor pool</button>
         <button type="button" data-scene="25" data-start="145" data-labels="Floor,Wall,Window" aria-pressed="false"><img src="assets/explorer/scene-25/preview.webp" alt="" width="60" height="60" loading="lazy">Sunlit living room</button>
         <button type="button" data-scene="26" data-start="58" data-labels="Wall,Floor,Door" aria-pressed="false"><img src="assets/explorer/scene-26/preview.webp" alt="" width="60" height="60" loading="lazy">Brick hallway</button>
       </div>
-      <section id="measured" aria-labelledby="measured-title" hidden>
-        <h3 id="measured-title">Six measured target views</h3>
-        <label for="six-frame">Target frame</label>
-        <input type="range" id="six-frame" min="0" max="5" value="0" step="1">
-        <output id="six-counter" for="six-frame"></output>
-        <div class="still-row">
-          <figure data-target="spar-raw"><figcaption>SPAR</figcaption></figure>
-          <figure data-target="wildrayzer"><figcaption>WildRayZer</figcaption></figure>
-          <figure data-target="observed"><figcaption>Observed target</figcaption></figure>
-        </div>
-        <label>Input overlay <select id="six-mask"><option value="original">None</option><option value="spar_overlay">SPAR motion mask</option><option value="wildrayzer_overlay">WildRayZer motion mask</option><option value="annotated_overlay">Ground truth</option></select></label>
-        <div class="still-row">
-          <figure data-input="0"><figcaption>Input frame 0</figcaption></figure>
-          <figure data-input="19"><figcaption>Input frame 19</figcaption></figure>
-        </div>
-      </section>
-      <div id="trajectory" hidden>
+      <div id="trajectory">
       <div class="studio">
         <aside class="observations">
           <h3>Input views</h3>

@@ -3,20 +3,19 @@
   "exporter_commit": "22a835a635bf04d9c148db2dd5d0e5a84492625a",
   "scenes": [
     {
-      "clip": "ATLP4G25f_E_clip0050",
+      "clip": "MaKYD2pdSoU_clip0033",
       "frames": [
         0,
         19
       ],
       "source_sha256": {
-        "input/context_view_00.png": "c69b4a6e42670e33e24de95a0f876e3b960e900f31f442961c130d40f6c48faf",
-        "mask/pred_context_view_00.npy": "4978556ce60ba5ecfa4b3f0e0e36281935902a6db5152c1614e3d06f4018e469",
-        "input/context_view_01.png": "ff8b91b27dd643089cea4094bb1ddd593ad9dadf1705af79723c958e1b4af7d7",
-        "mask/pred_context_view_01.npy": "62ef605570e247218cd2c8eac277279c383faa91fc07a6e249c19681831d5391"
+        "input/context_view_00.png": "b10c415e32234f376c000781692db14be1cc4679beb85e7397e726b98376b248",
+        "mask/pred_context_view_00.npy": "27502d708ac01d4b43203511348432961031fd96a93fd5024db9098b8f3d0622",
+        "input/context_view_01.png": "484d2603fda65aca8bab2ab0f12dc2405b5c1a81d82ac09e675c9e430c37733f",
+        "mask/pred_context_view_01.npy": "2b5ce5bf794ec678f59140c6ef64b3a113c5c33950bc77bb3623690227800df2"
       },
       "asset_sha256": {
-        "../six-28/input-0-wildrayzer_overlay.png": "0b8996724a874723e54c69ca2be2e83c36bcc4ccc42bd07f324320d05094c371",
-        "../six-28/input-19-wildrayzer_overlay.png": "05aa2d2b418be1c9a8b1bff8b93e33d5f3b1669bb1e6503d68e6aa0909a70423"
+        "scene-23/wild-mask.webp": "6da278febe36883ba3770fd38096ddb63786d3d1efabb16daab5b71d2666f465"
       }
     },
     {

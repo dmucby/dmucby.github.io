@@ -2,12 +2,6 @@
 .paper-room { max-width: 448px; margin: 0 auto 1.6rem; text-align: center; }
 .paper-room figcaption { margin: 0 0 .4rem; }
 .paper-room video { display:block; width:100%; height:auto; }
-#measured { text-align:center; }
-#measured .still-row { display:flex; justify-content:center; gap:.5rem; margin:.65rem 0 1rem; }
-#measured figure { margin:0; min-width:0; width: min(27vw, 195px); }
-#measured figcaption { font-size:.83rem; }
-#measured img { display:block; width:100%; height:auto; }
-#measured output { font-variant-numeric:tabular-nums; }
 #in-the-wild { max-width: 760px; margin: 2.5rem auto 0; }
 #in-the-wild h3 { font: 600 1.3rem var(--serif); text-align: center; margin: 0; }
 #in-the-wild > p { max-width: 620px; margin: .55rem auto 1rem; text-align: center; color: var(--muted); font-size: .88rem; line-height: 1.5; }

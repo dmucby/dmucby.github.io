@@ -228,26 +228,6 @@
       'Choose a label to highlight it.';
     draw();
   }
-  const sixFrames = [3,5,8,11,14,16];
-  function still(fig, name, description) {
-    const im = new Image(256,256);
-    im.alt = description; im.src = 'assets/six-28/'+name+'.png';
-    fig.querySelector('img')?.remove();
-    fig.append(im);
-  }
-  function sixTarget() {
-    const range = $('six-frame'), i = Number(range.value), frame = sixFrames[i];
-    const text = 'Frame '+frame+' ('+(i+1)+' of 6)';
-    range.setAttribute('aria-valuetext',text); $('six-counter').value = text;
-    for (const fig of $('measured').querySelectorAll('[data-target]'))
-      still(fig,frame+'-'+fig.dataset.target,fig.querySelector('figcaption').textContent+', dataset frame '+frame);
-  }
-  function sixInputs() {
-    const layer = $('six-mask');
-    for (const fig of $('measured').querySelectorAll('[data-input]'))
-      still(fig,'input-'+fig.dataset.input+'-'+layer.value,'Input frame '+fig.dataset.input+', overlay: '+layer.selectedOptions[0].textContent);
-  }
-  $('six-frame').oninput = sixTarget; $('six-mask').onchange = sixInputs;
   function choose(s) {
     stop();
     if (scene?.video) {
@@ -255,12 +235,6 @@
     }
     const selected = scene = {id:s, poses:null};
     for (const btn of tabs) btn.setAttribute('aria-pressed', String(btn.dataset.scene===s));
-    $('trajectory').hidden = s==='28'; $('measured').hidden = s!=='28';
-    if (s==='28') {
-      pending = null;
-      sixTarget(); sixInputs();
-      return;
-    }
     renderedFrame = null; cache.clear();
     track.replaceChildren(); track.setAttribute('aria-label', 'Camera path loading');
     ctx.clearRect(0,0,256,256); delete canvas.dataset.frame;
