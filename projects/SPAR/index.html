@@ -13,7 +13,7 @@
   <link rel="canonical" href="https://dmucby.github.io/projects/SPAR/">
   <title>Dynamic-Robust Photometric-Semantic Reconstruction</title>
   <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/explorer.css?v=9">
+  <link rel="stylesheet" href="assets/explorer.css?v=11">
   <script src="assets/explorer.js?v=10" defer></script>
 </head>
 <body>
@@ -80,20 +80,18 @@
     <section class="section container-wide" id="results">
       <h2>Results</h2>
 
-      <figure class="paper-room">
-        <figcaption>Teaser scene: novel-view RGB and semantics</figcaption>
-        <video controls muted playsinline loop preload="none" width="512" height="256" poster="assets/teaser-room/poster.png" aria-label="SPAR novel-view RGB on the left and predicted semantics on the right, from the paper supplement.">
-          <source src="assets/teaser-room/rgb-semantic.mp4" type="video/mp4">
-          <a href="assets/teaser-room/rgb-semantic.mp4">Play the teaser scene.</a>
-        </video>
-      </figure>
-      <figure class="main-figure qualitative">
-        <img src="assets/results/dre10k_motion_mask.png" alt="Dynamic region prediction comparisons" loading="lazy">
-        <figcaption>Motion masks on D-RE10K. The unrefined row shows raw CV-DRP predictions.</figcaption>
-      </figure>
       <section id="in-the-wild" aria-labelledby="wild-title">
         <h3 id="wild-title">In-the-wild results on SpatialVID</h3>
-        <p>Outdoor scenes from Figure 5, evaluated without training or fine-tuning on SpatialVID. Left to right: input views, predicted motion masks, synthesized view, and observed target.</p>
+        <p>Figure 5 shows three outdoor scenes. We evaluated SPAR without training or fine-tuning on SpatialVID.</p>
+        <div class="wild-guide">
+          <span id="wild-order">Left to right</span>
+          <ol aria-labelledby="wild-order">
+            <li>Input views</li>
+            <li>Predicted motion masks</li>
+            <li>Synthesized view</li>
+            <li>Observed target</li>
+          </ol>
+        </div>
         <figure>
           <figcaption>Cyclist on a foggy street</figcaption>
           <a href="assets/wild/foggy-street-cyclist.webp" aria-label="Enlarge the foggy street comparison"><img src="assets/wild/foggy-street-cyclist.webp" alt="A cyclist crosses the street; the predicted motion mask follows the rider." width="1038" height="366" loading="lazy"></a>
@@ -107,6 +105,10 @@
           <a href="assets/wild/cobblestone-lane.webp" aria-label="Enlarge the cobblestone lane comparison"><img src="assets/wild/cobblestone-lane.webp" alt="A pedestrian on a narrow lane, with predicted motion masks and the synthesized and observed lane views." width="1038" height="366" loading="lazy"></a>
         </figure>
       </section>
+      <figure class="main-figure qualitative">
+        <img src="assets/results/dre10k_motion_mask.png" alt="Dynamic region prediction comparisons" loading="lazy">
+        <figcaption>Motion masks on D-RE10K. The unrefined row shows raw CV-DRP predictions.</figcaption>
+      </figure>
     </section>
 
     <section class="section container" id="takeaways">
