@@ -4,10 +4,9 @@
   const seg = document.createElement('canvas');
   seg.width = seg.height = 256;
   const sc = seg.getContext('2d', {willReadFrequently: true});
-  const featured = {
-    '21': {labels:['Floor','Wall','Window'], start:29, detail:'Look at the stair rail.'},
-    '19': {labels:['Table','Counter','Floor'], start:87, detail:'Look at the overhead light and table corner.'}
-  };
+  const tabs = [...document.querySelectorAll('[data-scene]')];
+  const featured = Object.fromEntries(tabs.map(({dataset: d}) =>
+    [d.scene, {labels:d.labels.split(','), start:Number(d.start), detail:d.detail}]));
   const count = 146;
   const track = $('track'), trackLabel = track.getAttribute('aria-label');
   const slider = $('frame'), counter = $('counter'), status = $('view-state');
@@ -135,6 +134,7 @@
     $('wipe-control').hidden=!compare;
     $('query-control').hidden=m==='rgb'||compare;
     $('score-key').hidden=$('query-control').hidden || !$('query').value;
+    document.querySelector('.label-key').hidden = m==='rgb' || compare || Boolean($('query').value);
     $('mode-note').textContent = compare ? 'Left: WildRayZer. Right: SPAR. '+featured[scene.id].detail :
       m==='rgb' ? 'Drag to change view.' :
       'Choose a label to highlight it.';
@@ -150,7 +150,7 @@
     setSlider(featured[s].start); counter.value = '- / '+count;
     $('display').value = 'compare'; $('wipe').value = 50;
     status.textContent = 'Loading scene '+s+'...';
-    for (const btn of document.querySelectorAll('[data-scene]')) btn.setAttribute('aria-pressed', String(btn.dataset.scene===s));
+    for (const btn of tabs) btn.setAttribute('aria-pressed', String(btn.dataset.scene===s));
     $('query').replaceChildren(new Option('All labels',''),...featured[s].labels.map(n=>new Option(n,n)));
     mask(); updateMode();
     fetch(dir()+'track.json?v=2').then(r=>{if(!r.ok) throw Error();return r.json()}).then(data=>{
@@ -161,7 +161,7 @@
       selected.poses = data; camera();
     }).catch(()=>{if(scene === selected) track.setAttribute('aria-label','Camera path unavailable');});
   }
-  for (const btn of document.querySelectorAll('[data-scene]')) btn.onclick=()=>choose(btn.dataset.scene);
+  for (const btn of tabs) btn.onclick=()=>choose(btn.dataset.scene);
   slider.oninput=()=>{stop();setSlider(Number(slider.value));draw();};
   $('display').onchange=()=>{stop();updateMode();};
   $('query').onchange=updateMode; $('mask').onchange=mask;

@@ -13,8 +13,8 @@
   <link rel="canonical" href="https://dmucby.github.io/projects/SPAR/">
   <title>Dynamic-Robust Photometric-Semantic Reconstruction</title>
   <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/explorer.css?v=3">
-  <script src="assets/explorer.js?v=3" defer></script>
+  <link rel="stylesheet" href="assets/explorer.css?v=4">
+  <script src="assets/explorer.js?v=4" defer></script>
 </head>
 <body>
   <main>
@@ -84,6 +84,22 @@
         <img src="assets/results/dre10k_motion_mask.png" alt="Dynamic region prediction comparisons" loading="lazy">
         <figcaption>Motion masks on D-RE10K. The unrefined row shows raw CV-DRP predictions.</figcaption>
       </figure>
+      <section id="in-the-wild" aria-labelledby="wild-title">
+        <h3 id="wild-title">In-the-wild results on SpatialVID</h3>
+        <p>Outdoor scenes from Figure 5, evaluated without training or fine-tuning on SpatialVID. Left to right: input views, predicted motion masks, synthesized view, and observed target.</p>
+        <figure>
+          <figcaption>Cyclist on a foggy street</figcaption>
+          <a href="assets/wild/foggy-street-cyclist.webp" aria-label="Enlarge the foggy street comparison"><img src="assets/wild/foggy-street-cyclist.webp" alt="A cyclist crosses the street; the predicted motion mask follows the rider." width="1038" height="366" loading="lazy"></a>
+        </figure>
+        <figure>
+          <figcaption>Pedestrians in a town square</figcaption>
+          <a href="assets/wild/town-square.webp" aria-label="Enlarge the town square comparison"><img src="assets/wild/town-square.webp" alt="Pedestrians in the input views, their predicted motion masks, and the reconstruction of the square." width="1038" height="366" loading="lazy"></a>
+        </figure>
+        <figure>
+          <figcaption>Pedestrian on a cobblestone lane</figcaption>
+          <a href="assets/wild/cobblestone-lane.webp" aria-label="Enlarge the cobblestone lane comparison"><img src="assets/wild/cobblestone-lane.webp" alt="A pedestrian on a narrow lane, with predicted motion masks and the synthesized and observed lane views." width="1038" height="366" loading="lazy"></a>
+        </figure>
+      </section>
     </section>
 
     <section class="section container" id="takeaways">
@@ -101,36 +117,38 @@
     </section>
 
     <section class="section container-wide video-section" id="videos">
-      <h2>Interactive Scene Explorer</h2>
-      <details class="walkthrough">
-        <summary>Watch both comparisons (12 seconds)</summary>
-        <video controls muted playsinline preload="none" poster="assets/explorer/highlights.webp" aria-label="Stair-rail loft and billiards room: WildRayZer on the left, SPAR on the right" src="assets/explorer/highlights.mp4"></video>
-      </details>
-      <div class="scene-tabs" aria-label="Featured scenes">
-        <button data-scene="21" aria-pressed="true">Stair-rail loft</button>
-        <button data-scene="19" aria-pressed="false">Billiards room</button>
+      <h2>D-RE10K Scene Explorer</h2>
+      <div class="scene-tabs" role="group" aria-label="Featured scenes">
+        <button type="button" data-scene="21" data-start="29" data-labels="Floor,Wall,Window" data-detail="Look at the stair rail." aria-pressed="true"><img src="assets/explorer/scene-21/preview.webp" alt="" width="60" height="60" loading="lazy">Stair-rail loft</button>
+        <button type="button" data-scene="19" data-start="87" data-labels="Table,Counter,Floor" data-detail="Look at the overhead light and table corner." aria-pressed="false"><img src="assets/explorer/scene-19/preview.webp" alt="" width="60" height="60" loading="lazy">Billiards room</button>
+        <button type="button" data-scene="22" data-start="145" data-labels="Counter,Cabinet,Window" data-detail="Look at the objects behind the cooktop." aria-pressed="false"><img src="assets/explorer/scene-22/preview.webp" alt="" width="60" height="60" loading="lazy">Kitchen island</button>
+        <button type="button" data-scene="23" data-start="0" data-labels="Table,Window,Floor" data-detail="Look at the vase on the coffee table." aria-pressed="false"><img src="assets/explorer/scene-23/preview.webp" alt="" width="60" height="60" loading="lazy">Fireplace lounge</button>
       </div>
       <div class="studio">
         <aside class="observations">
           <h3>Input views</h3>
           <div class="input-pair"><span role="img" aria-label="First input view"></span><span role="img" aria-label="Second input view"></span></div>
-          <label><input type="checkbox" id="mask"> Show motion mask</label>
-          <p>Orange marks predicted motion.</p>
+          <label class="mask-control"><input type="checkbox" id="mask"> Show motion mask <span>(orange)</span></label>
         </aside>
         <div class="viewer">
+          <h3>Novel view</h3>
           <canvas id="view" width="256" height="256" aria-label="Selected scene, synthesized target view"></canvas>
           <p id="view-state" role="status"></p>
-          <div class="transport"><button id="play" type="button">Play</button><label for="frame" class="sr-only">Trajectory frame</label><input type="range" id="frame" min="0" max="145" value="0"><output id="counter" for="frame">1 / 146</output></div>
         </div>
+        <aside class="camera-panel">
+          <h3>Camera path</h3>
+          <svg id="track" viewBox="0 0 210 130" role="img" aria-label="Camera path with two input cameras and the current synthesized view"></svg>
+          <p class="camera-key"><span>Input</span> <span>Novel view</span></p>
+        </aside>
+        <div class="transport"><button id="play" type="button">Play</button><label for="frame" class="sr-only">Trajectory frame</label><input type="range" id="frame" min="0" max="145" value="29"><output id="counter" for="frame">30 / 146</output></div>
         <aside class="tools">
-          <h3>Inspect output</h3>
           <label>Display <select id="display"><option value="compare" selected>WildRayZer / SPAR</option><option value="rgb">RGB</option><option value="overlay">Semantic overlay</option><option value="semantic">Semantics only</option></select></label>
           <label id="blend-control" hidden>Opacity <input id="blend" type="range" min="0" max="100" value="52"></label>
           <label id="wipe-control" hidden>Split position <input id="wipe" type="range" min="0" max="100" value="50"></label>
           <label id="query-control" hidden>Text query <select id="query"></select></label>
           <div id="score-key" hidden><span></span>Weaker to stronger match</div>
           <p id="mode-note"></p>
-          <details class="label-key"><summary>Semantic color key</summary>
+          <details class="label-key" hidden><summary>Semantic color key</summary>
             <ul>
               <li style="--swatch:#aec7e8">Wall</li><li style="--swatch:#98df8a">Floor</li>
               <li style="--swatch:#1f77b4">Cabinet</li><li style="--swatch:#c5b0d5">Window</li>
@@ -140,12 +158,12 @@
             </ul>
             <small>Common predicted labels, not ground truth.</small>
           </details>
-          <h3>Camera path</h3>
-          <svg id="track" viewBox="0 0 210 130" role="img" aria-label="Camera path with two input cameras and the current synthesized view"></svg>
-          <p>Blue: input cameras. Orange: current view.</p>
         </aside>
       </div>
-      <noscript><p><a href="assets/explorer/highlights.mp4">Watch the comparisons without JavaScript.</a></p></noscript>
+      <details class="walkthrough">
+        <summary>Watch all four comparisons (24 seconds)</summary>
+        <video controls muted playsinline preload="none" width="528" height="296" poster="assets/explorer/highlights-four.webp" aria-label="Four D-RE10K scenes: WildRayZer on the left, SPAR on the right" src="assets/explorer/highlights-four.mp4"></video>
+      </details>
     </section>
 
     <section class="section container" id="bibtex">
