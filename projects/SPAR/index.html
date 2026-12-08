@@ -13,8 +13,8 @@
   <link rel="canonical" href="https://dmucby.github.io/projects/SPAR/">
   <title>Dynamic-Robust Photometric-Semantic Reconstruction</title>
   <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/explorer.css?v=2">
-  <script src="assets/explorer.js?v=2" defer></script>
+  <link rel="stylesheet" href="assets/explorer.css?v=3">
+  <script src="assets/explorer.js?v=3" defer></script>
 </head>
 <body>
   <main>
@@ -80,33 +80,9 @@
     <section class="section container-wide" id="results">
       <h2>Results</h2>
 
-      <h3 class="result-title">Dynamic Novel-View Synthesis on D-RE10K</h3>
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Input Views</th>
-              <th>PSNR &uarr;</th>
-              <th>SSIM &uarr;</th>
-              <th>LPIPS &darr;</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>2</td><td>19.97</td><td>0.627</td><td>0.339</td></tr>
-            <tr><td>3</td><td><strong>22.15</strong></td><td>0.702</td><td><strong>0.283</strong></td></tr>
-            <tr><td>4</td><td><strong>23.33</strong></td><td>0.739</td><td><strong>0.263</strong></td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <figure class="main-figure qualitative">
-        <img src="assets/results/dre10k_rendering.png" alt="Novel-view synthesis and semantic segmentation comparisons" loading="lazy">
-        <figcaption>Qualitative comparison of novel-view synthesis and semantic segmentation on dynamic scenes.</figcaption>
-      </figure>
-
       <figure class="main-figure qualitative">
         <img src="assets/results/dre10k_motion_mask.png" alt="Dynamic region prediction comparisons" loading="lazy">
-        <figcaption>Dynamic region prediction on diverse multi-view sequences. The public evaluator uses the raw CV-DRP output shown as Ours w/o Refine; SAM2 refinement is disabled.</figcaption>
+        <figcaption>Motion masks on D-RE10K. The unrefined row shows raw CV-DRP predictions.</figcaption>
       </figure>
     </section>
 
@@ -126,22 +102,20 @@
 
     <section class="section container-wide video-section" id="videos">
       <h2>Interactive Scene Explorer</h2>
-      <p class="section-intro">Two moving-world observations, one static reconstruction. Follow a person across the inputs, then inspect what remains in the synthesized view.</p>
       <details class="walkthrough">
-        <summary>Watch the kitchen walkthrough (18 seconds)</summary>
-        <video controls muted playsinline preload="none" poster="assets/explorer/kitchen-poster.webp" aria-label="Kitchen: observations, raw motion mask, baseline comparison and cabinet text score" src="assets/explorer/kitchen-walkthrough.mp4"></video>
+        <summary>Watch both comparisons (12 seconds)</summary>
+        <video controls muted playsinline preload="none" poster="assets/explorer/highlights.webp" aria-label="Stair-rail loft and billiards room: WildRayZer on the left, SPAR on the right" src="assets/explorer/highlights.mp4"></video>
       </details>
       <div class="scene-tabs" aria-label="Featured scenes">
-        <button data-scene="01" aria-pressed="true">01 &middot; Kitchen</button>
-        <button data-scene="17" aria-pressed="false">17 &middot; Dining room</button>
-        <button data-scene="20" aria-pressed="false">20 &middot; Poolside</button>
+        <button data-scene="21" aria-pressed="true">Stair-rail loft</button>
+        <button data-scene="19" aria-pressed="false">Billiards room</button>
       </div>
       <div class="studio">
         <aside class="observations">
           <h3>Input views</h3>
           <div class="input-pair"><span role="img" aria-label="First input view"></span><span role="img" aria-label="Second input view"></span></div>
           <label><input type="checkbox" id="mask"> Show motion mask</label>
-          <p>Orange shows predicted motion probability (raw CV-DRP, no refinement).</p>
+          <p>Orange marks predicted motion.</p>
         </aside>
         <div class="viewer">
           <canvas id="view" width="256" height="256" aria-label="Selected scene, synthesized target view"></canvas>
@@ -150,9 +124,9 @@
         </div>
         <aside class="tools">
           <h3>Inspect output</h3>
-          <label>Display <select id="display"><option value="rgb">RGB</option><option value="overlay">Semantic overlay</option><option value="semantic">Semantics only</option><option value="compare">WildRayZer / SPAR</option></select></label>
+          <label>Display <select id="display"><option value="compare" selected>WildRayZer / SPAR</option><option value="rgb">RGB</option><option value="overlay">Semantic overlay</option><option value="semantic">Semantics only</option></select></label>
           <label id="blend-control" hidden>Opacity <input id="blend" type="range" min="0" max="100" value="52"></label>
-          <label id="wipe-control" hidden>WildRayZer | SPAR <input id="wipe" type="range" min="0" max="100" value="50"></label>
+          <label id="wipe-control" hidden>Split position <input id="wipe" type="range" min="0" max="100" value="50"></label>
           <label id="query-control" hidden>Text query <select id="query"></select></label>
           <div id="score-key" hidden><span></span>Weaker to stronger match</div>
           <p id="mode-note"></p>
@@ -162,18 +136,16 @@
               <li style="--swatch:#1f77b4">Cabinet</li><li style="--swatch:#c5b0d5">Window</li>
               <li style="--swatch:#bcbd22">Chair</li><li style="--swatch:#ff9896">Table</li>
               <li style="--swatch:#c49c94">Picture</li><li style="--swatch:#5254a3">Other furniture</li>
-              <li style="--swatch:#2fa5d9">Swimming pool</li><li style="--swatch:#88caf8">Sky</li>
+              <li style="--swatch:#17becf">Counter</li>
             </ul>
             <small>Common predicted labels, not ground truth.</small>
           </details>
           <h3>Camera path</h3>
           <svg id="track" viewBox="0 0 210 130" role="img" aria-label="Camera path with two input cameras and the current synthesized view"></svg>
-          <p>Blue: inputs. Orange: current view. Estimated poses, not scene geometry.</p>
+          <p>Blue: input cameras. Orange: current view.</p>
         </aside>
       </div>
-      <noscript><p>JavaScript is required for the explorer. <a href="assets/videos/scene-01-rendering.mp4">Watch the kitchen rendering</a> or <a href="assets/videos/scene-01-semantic.mp4">view its segmentation</a>.</p></noscript>
-      <p><a href="https://github.com/dmucby/dmucby.github.io/blob/master/projects/SPAR/assets/explorer/README.md">Frame alignment, text scores and limitations</a></p>
-      <details id="archive"><summary>More scenes (17 video pairs)</summary><p>Original paper clips: RGB rendering and its corresponding segmentation.</p><div id="archive-links"></div></details>
+      <noscript><p><a href="assets/explorer/highlights.mp4">Watch the comparisons without JavaScript.</a></p></noscript>
     </section>
 
     <section class="section container" id="bibtex">

@@ -4,7 +4,10 @@
   const seg = document.createElement('canvas');
   seg.width = seg.height = 256;
   const sc = seg.getContext('2d', {willReadFrequently: true});
-  const labels = {'01':['Cabinet','Window','Floor'], '17':['Window','Wall','Floor'], '20':['Swimming pool','Sky','Glass']};
+  const featured = {
+    '21': {labels:['Floor','Wall','Window'], start:29, detail:'Look at the stair rail.'},
+    '19': {labels:['Table','Counter','Floor'], start:87, detail:'Look at the overhead light and table corner.'}
+  };
   const count = 146;
   const track = $('track'), trackLabel = track.getAttribute('aria-label');
   const slider = $('frame'), counter = $('counter'), status = $('view-state');
@@ -76,7 +79,7 @@
     const request = {playback}, mode = $('display').value, compare = mode === 'compare';
     const chunk = Math.floor(frame/15), label = $('query').value;
     const query = mode !== 'rgb' && !compare && Boolean(label);
-    const channel = labels[scene.id].indexOf(label);
+    const channel = featured[scene.id].labels.indexOf(label);
     const alpha = mode === 'semantic' ? 1 : Number($('blend').value)/100;
     const x = Math.round(256*Number($('wipe').value)/100);
     const description = 'Scene '+scene.id+', frame '+(frame+1)+' of '+count+', '+
@@ -116,7 +119,7 @@
     } catch {
       if (pending === request) {
         stop();
-        status.textContent = 'This view could not load. Press Play to retry, or open an original clip below.';
+        status.textContent = 'Could not load this view. Press Play to retry.';
       }
     } finally {
       clearTimeout(loading);
@@ -132,9 +135,9 @@
     $('wipe-control').hidden=!compare;
     $('query-control').hidden=m==='rgb'||compare;
     $('score-key').hidden=$('query-control').hidden || !$('query').value;
-    $('mode-note').textContent = compare ? 'Drag to compare WildRayZer (left) and SPAR (right). Both follow the same six target views at matched interpolation fractions; each estimates its own cameras.' :
-      m==='rgb' ? 'Scrub 146 distinct views. The path passes through six held-out target viewpoints.' :
-      'Choose a preset to show its relative text score from SPAR semantic features (24 prompts). Scores are precomputed, not live inference.';
+    $('mode-note').textContent = compare ? 'Left: WildRayZer. Right: SPAR. '+featured[scene.id].detail :
+      m==='rgb' ? 'Drag to change view.' :
+      'Choose a label to highlight it.';
     draw();
   }
   function choose(s) {
@@ -144,10 +147,11 @@
     track.replaceChildren(); track.setAttribute('aria-label', 'Camera path loading');
     ctx.clearRect(0,0,256,256); delete canvas.dataset.frame;
     canvas.setAttribute('aria-label', 'Scene '+s+', no frame displayed');
-    setSlider(0); counter.value = '- / '+count;
+    setSlider(featured[s].start); counter.value = '- / '+count;
+    $('display').value = 'compare'; $('wipe').value = 50;
     status.textContent = 'Loading scene '+s+'...';
     for (const btn of document.querySelectorAll('[data-scene]')) btn.setAttribute('aria-pressed', String(btn.dataset.scene===s));
-    $('query').replaceChildren(new Option('All labels',''),...labels[s].map(n=>new Option(n,n)));
+    $('query').replaceChildren(new Option('All labels',''),...featured[s].labels.map(n=>new Option(n,n)));
     mask(); updateMode();
     fetch(dir()+'track.json?v=2').then(r=>{if(!r.ok) throw Error();return r.json()}).then(data=>{
       if (scene !== selected) return;
@@ -180,17 +184,5 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
   const walkthrough=document.querySelector('.walkthrough');
   walkthrough.addEventListener('toggle',()=>{if(!walkthrough.open) walkthrough.querySelector('video').pause();});
-  const archive=$('archive-links');
-  for(let i=1;i<=20;i++){
-    const s=String(i).padStart(2,'0');
-    if(s in labels)continue;
-    const row=document.createElement('div');
-    row.append('Scene '+s+' · ');
-    for(const [text,file] of [['RGB','rendering'],['Labels','semantic']]){
-      const a=document.createElement('a');a.href='assets/videos/scene-'+s+'-'+file+'.mp4';a.textContent=text;
-      a.setAttribute('aria-label','Scene '+s+' '+text);row.append(a,' ');
-    }
-    archive.append(row);
-  }
-  choose('01');
+  choose(document.querySelector('[data-scene][aria-pressed="true"]').dataset.scene);
 })();
