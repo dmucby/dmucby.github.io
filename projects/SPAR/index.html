@@ -13,8 +13,8 @@
   <link rel="canonical" href="https://dmucby.github.io/projects/SPAR/">
   <title>Dynamic-Robust Photometric-Semantic Reconstruction</title>
   <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/explorer.css">
-  <script src="assets/explorer.js" defer></script>
+  <link rel="stylesheet" href="assets/explorer.css?v=2">
+  <script src="assets/explorer.js?v=2" defer></script>
 </head>
 <body>
   <main>
@@ -127,6 +127,10 @@
     <section class="section container-wide video-section" id="videos">
       <h2>Interactive Scene Explorer</h2>
       <p class="section-intro">Two moving-world observations, one static reconstruction. Follow a person across the inputs, then inspect what remains in the synthesized view.</p>
+      <details class="walkthrough">
+        <summary>Watch the kitchen walkthrough (18 seconds)</summary>
+        <video controls muted playsinline preload="none" poster="assets/explorer/kitchen-poster.webp" aria-label="Kitchen: observations, raw motion mask, baseline comparison and cabinet text score" src="assets/explorer/kitchen-walkthrough.mp4"></video>
+      </details>
       <div class="scene-tabs" aria-label="Featured scenes">
         <button data-scene="01" aria-pressed="true">01 &middot; Kitchen</button>
         <button data-scene="17" aria-pressed="false">17 &middot; Dining room</button>
@@ -142,21 +146,33 @@
         <div class="viewer">
           <canvas id="view" width="256" height="256" aria-label="Selected scene, synthesized target view"></canvas>
           <p id="view-state" role="status"></p>
-          <div class="transport"><button id="play" type="button">Play</button><label for="frame" class="sr-only">Trajectory frame</label><input type="range" id="frame" min="0" max="149" value="0"><output id="counter" for="frame">1 / 150</output></div>
+          <div class="transport"><button id="play" type="button">Play</button><label for="frame" class="sr-only">Trajectory frame</label><input type="range" id="frame" min="0" max="145" value="0"><output id="counter" for="frame">1 / 146</output></div>
         </div>
         <aside class="tools">
           <h3>Inspect output</h3>
           <label>Display <select id="display"><option value="rgb">RGB</option><option value="overlay">Semantic overlay</option><option value="semantic">Semantics only</option><option value="compare">WildRayZer / SPAR</option></select></label>
           <label id="blend-control" hidden>Opacity <input id="blend" type="range" min="0" max="100" value="52"></label>
           <label id="wipe-control" hidden>WildRayZer | SPAR <input id="wipe" type="range" min="0" max="100" value="50"></label>
-          <label id="query-control" hidden>Highlight label <select id="query"></select></label>
+          <label id="query-control" hidden>Text query <select id="query"></select></label>
+          <div id="score-key" hidden><span></span>Weaker to stronger match</div>
           <p id="mode-note"></p>
+          <details class="label-key"><summary>Semantic color key</summary>
+            <ul>
+              <li style="--swatch:#aec7e8">Wall</li><li style="--swatch:#98df8a">Floor</li>
+              <li style="--swatch:#1f77b4">Cabinet</li><li style="--swatch:#c5b0d5">Window</li>
+              <li style="--swatch:#bcbd22">Chair</li><li style="--swatch:#ff9896">Table</li>
+              <li style="--swatch:#c49c94">Picture</li><li style="--swatch:#5254a3">Other furniture</li>
+              <li style="--swatch:#2fa5d9">Swimming pool</li><li style="--swatch:#88caf8">Sky</li>
+            </ul>
+            <small>Common predicted labels, not ground truth.</small>
+          </details>
           <h3>Camera path</h3>
           <svg id="track" viewBox="0 0 210 130" role="img" aria-label="Camera path with two input cameras and the current synthesized view"></svg>
           <p>Blue: inputs. Orange: current view. Estimated poses, not scene geometry.</p>
         </aside>
       </div>
       <noscript><p>JavaScript is required for the explorer. <a href="assets/videos/scene-01-rendering.mp4">Watch the kitchen rendering</a> or <a href="assets/videos/scene-01-semantic.mp4">view its segmentation</a>.</p></noscript>
+      <p><a href="https://github.com/dmucby/dmucby.github.io/blob/master/projects/SPAR/assets/explorer/README.md">Frame alignment, text scores and limitations</a></p>
       <details id="archive"><summary>More scenes (17 video pairs)</summary><p>Original paper clips: RGB rendering and its corresponding segmentation.</p><div id="archive-links"></div></details>
     </section>
 

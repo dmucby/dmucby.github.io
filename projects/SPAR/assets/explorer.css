@@ -1,6 +1,16 @@
 #videos { max-width: 960px; }
 .scene-tabs, .transport { display: flex; align-items: center; gap: .5rem; }
 .scene-tabs { justify-content: center; margin: 20px auto; flex-wrap: wrap; }
+.walkthrough { text-align: center; margin: .7rem auto; }
+.walkthrough summary { color: var(--link); cursor: pointer; }
+.walkthrough video { width: min(100%, 640px); margin: .5rem auto; }
+#score-key { font-size: .78rem; color: var(--muted); }
+#score-key span { display: block; height: .45rem; background: linear-gradient(90deg,#443c32,#fdb126); }
+.label-key { margin-bottom: .8rem; font-size: .8rem; }
+.label-key summary { color: var(--link); cursor: pointer; }
+.label-key ul { list-style: none; padding: 0; margin: .4em 0; }
+.label-key li::before { content: ""; display: inline-block; width: .8em; height: .8em; background: var(--swatch); margin-right: .4em; border: 1px solid #777; }
+@media (max-width: 670px) { .label-key { grid-column: 1/-1; } }
 #videos button, #videos select { font: inherit; font-size: .91rem; color: var(--ink); border: 1px solid #b7bfc5; background: white; padding: .38em .65em; border-radius: 3px; }
 #videos button, #archive summary { cursor: pointer; }
 #videos button[aria-pressed="true"] { background: #204b67; border-color: #204b67; color: white; }
