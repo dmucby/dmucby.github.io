@@ -78,7 +78,7 @@
   function startPlay() {
     const mode = $('display').value, v = (mode==='compare'||mode==='rgb') && prepareVideo();
     if (!v || renderedFrame===null) { if (renderedFrame===null) draw(); startAtlas(); return; }
-    const owner = scene, run = stream = {video:v, callback:null, ready:false};
+    const owner = scene, first = renderedFrame, run = stream = {video:v, callback:null, ready:false};
     $('play').textContent='Pause';
     const fallback = () => {
       if (stream!==run) return;
@@ -86,12 +86,16 @@
     };
     const begin = () => {
       if (stream!==run) return;
-      const start = renderedFrame / fps;
+      const start = first / fps;
       if (Math.abs(v.currentTime-start) > .5/fps) v.currentTime=start;
       const present = (_, meta) => {
         if (stream!==run) return;
         if (!v.seeking) {
           const frame=Math.min(count-1,Math.round(meta.mediaTime*fps));
+          // Hosts without byte ranges may ignore a seek. Keep the user's frame.
+          if (!run.ready && Math.min((frame-first+count)%count,(first-frame+count)%count)>3) {
+            fallback(); return;
+          }
           paintVideo(v); run.ready=true;
           publish(frame,'Scene '+scene.id+', frame '+(frame+1)+' of '+count+', '+$('display').selectedOptions[0].textContent);
         }
