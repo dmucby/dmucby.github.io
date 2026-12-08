@@ -63,16 +63,15 @@
     canvas.setAttribute('aria-label', description);
     if (status.textContent) status.textContent = '';
   }
-  function paintComparison(spar, sparX, wild, wildX, sy) {
+  function paintComparison(wild, wildX, spar, sparX, sy) {
     const x = Math.round(256*Number($('wipe').value)/100);
-    if (x) ctx.drawImage(spar,sparX,sy,x,256,0,0,x,256);
-    if (x<256) ctx.drawImage(wild,wildX+x,sy,256-x,256,x,0,256-x,256);
+    if (x) ctx.drawImage(wild,wildX,sy,x,256,0,0,x,256);
+    if (x<256) ctx.drawImage(spar,sparX+x,sy,256-x,256,x,0,256-x,256);
     if (x>0 && x<256) { ctx.fillStyle='white'; ctx.fillRect(x-1,0,2,256); }
   }
   function paintVideo(video) {
     // The original stream packs WildRayZer at x=0 and SPAR at x=256.
-    if ($('display').value==='compare') paintComparison(video,256,video,0,0);
-    else ctx.drawImage(video,256,0,256,256,0,0,256,256);
+    paintComparison(video,0,video,256,0);
   }
   function startAtlas() {
     if ($('play').textContent==='Pause' && raf !== null) return;
@@ -80,7 +79,7 @@
     raf=requestAnimationFrame(tick);
   }
   function startPlay() {
-    const mode = $('display').value, v = (mode==='compare'||mode==='rgb') && prepareVideo();
+    const v = $('display').value==='compare' && prepareVideo();
     if (!v || renderedFrame===null || (scene.noVideoSeek && renderedFrame!==0)) {
       if (renderedFrame===null) draw();
       startAtlas(); return;
@@ -167,7 +166,7 @@
   async function draw(frame = Number(slider.value), playback = false) {
     const request = {playback}, mode = $('display').value, compare = mode === 'compare';
     const chunk = Math.floor(frame/15), label = $('query').value;
-    const query = mode !== 'rgb' && !compare && Boolean(label);
+    const query = !compare && Boolean(label);
     const channel = featured[scene.id].labels.indexOf(label);
     const alpha = mode === 'semantic' ? 1 : Number($('blend').value)/100;
     const description = 'Scene '+scene.id+', frame '+(frame+1)+' of '+count+', '+
@@ -183,18 +182,18 @@
       if (pending !== request) return;
       const t = frame%15, sx = (t%5)*256, sy = Math.floor(t/5)*256;
       if (compare) {
-        paintComparison(im,sx,extra,sx,sy);
+        paintComparison(extra,sx,im,sx,sy);
       } else {
         ctx.drawImage(im,sx,sy,256,256,0,0,256,256);
         if (query) highlight(sx,sy,extra,channel);
-        else if (mode !== 'rgb') {
+        else {
           ctx.globalAlpha = alpha;
           ctx.drawImage(im,sx,sy+768,256,256,0,0,256,256);
           ctx.globalAlpha = 1;
         }
       }
       publish(frame,description);
-      if ((raf !== null || (mode!=='rgb' && !compare)) && (t===0 || t>=7)) {
+      if ((raf !== null || !compare) && (t===0 || t>=7)) {
         const next=(chunk+1)%Math.ceil(count/15);
         for (const stem of ['frames', ...(compare ? ['baseline'] : query ? ['scores'] : [])])
           img(stem+'-'+next).catch(()=>{});
@@ -220,11 +219,10 @@
     const m=$('display').value, compare=m==='compare';
     $('blend-control').hidden=m!=='overlay'||Boolean($('query').value);
     $('wipe-control').hidden=!compare;
-    $('query-control').hidden=m==='rgb'||compare;
+    $('query-control').hidden=compare;
     $('score-key').hidden=$('query-control').hidden || !$('query').value;
-    document.querySelector('.label-key').hidden = m==='rgb' || compare || Boolean($('query').value);
-    $('mode-note').textContent = compare ? ('Left: SPAR. Right: WildRayZer. '+featured[scene.id].detail).trim() :
-      m==='rgb' ? 'Use the slider to change view.' :
+    document.querySelector('.label-key').hidden = compare || Boolean($('query').value);
+    $('mode-note').textContent = compare ? ('Left: WildRayZer. Right: SPAR. '+featured[scene.id].detail).trim() :
       'Choose a label to highlight it.';
     draw();
   }
@@ -286,7 +284,7 @@
   canvas.setAttribute('role','img');
   counter.setAttribute('aria-live','off'); // Playback updates this output up to 24 times a second.
   $('play').setAttribute('aria-controls','view frame');
-  const warmPlay = () => { if (['rgb','compare'].includes($('display').value)) prepareVideo(); };
+  const warmPlay = () => { if ($('display').value==='compare') prepareVideo(); };
   $('play').addEventListener('pointerenter',warmPlay);
   $('play').addEventListener('focus',warmPlay);
   $('play').onclick=()=>{

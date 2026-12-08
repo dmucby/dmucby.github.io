@@ -14,7 +14,7 @@
   <title>Dynamic-Robust Photometric-Semantic Reconstruction</title>
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/explorer.css?v=9">
-  <script src="assets/explorer.js?v=9" defer></script>
+  <script src="assets/explorer.js?v=10" defer></script>
 </head>
 <body>
   <main>
@@ -151,7 +151,7 @@
         </aside>
         <div class="transport"><button id="play" type="button">Play</button><label for="frame" class="sr-only">Trajectory frame</label><input type="range" id="frame" min="0" max="145" value="0"><output id="counter" for="frame">1 / 146</output></div>
         <aside class="tools">
-          <label>Display <select id="display"><option value="rgb" selected>SPAR RGB</option><option value="compare">SPAR / WildRayZer</option><option value="overlay">Semantic overlay</option><option value="semantic">Semantics only</option></select></label>
+          <label>Display <select id="display"><option value="compare" selected>WildRayZer / SPAR</option><option value="overlay">Semantic overlay</option><option value="semantic">Semantics only</option></select></label>
           <label id="blend-control" hidden>Opacity <input id="blend" type="range" min="0" max="100" value="52"></label>
           <label id="wipe-control" hidden>Split position <input id="wipe" type="range" min="0" max="100" value="50"></label>
           <label id="query-control" hidden>Text query <select id="query"></select></label>
