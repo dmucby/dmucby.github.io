@@ -63,12 +63,16 @@
     canvas.setAttribute('aria-label', description);
     if (status.textContent) status.textContent = '';
   }
-  function paintVideo(video) {
-    ctx.drawImage(video,256,0,256,256,0,0,256,256);
-    if ($('display').value !== 'compare') return;
+  function paintComparison(spar, sparX, wild, wildX, sy) {
     const x = Math.round(256*Number($('wipe').value)/100);
-    if (x) ctx.drawImage(video,0,0,x,256,0,0,x,256);
+    if (x) ctx.drawImage(spar,sparX,sy,x,256,0,0,x,256);
+    if (x<256) ctx.drawImage(wild,wildX+x,sy,256-x,256,x,0,256-x,256);
     if (x>0 && x<256) { ctx.fillStyle='white'; ctx.fillRect(x-1,0,2,256); }
+  }
+  function paintVideo(video) {
+    // The original stream packs WildRayZer at x=0 and SPAR at x=256.
+    if ($('display').value==='compare') paintComparison(video,256,video,0,0);
+    else ctx.drawImage(video,256,0,256,256,0,0,256,256);
   }
   function startAtlas() {
     if ($('play').textContent==='Pause' && raf !== null) return;
@@ -128,11 +132,6 @@
       el.style.backgroundImage = 'url("' + dir() + $('mask').value + '.webp")';
     }
   }
-  function compareMasks() {
-    for (const fig of $('mask-compare').querySelectorAll('[data-layer]')) {
-      fig.querySelector('img').src=dir()+fig.dataset.layer+'.webp';
-    }
-  }
   function camera() {
     const poses = scene.poses;
     if (!poses || renderedFrame === null) return;
@@ -171,7 +170,6 @@
     const query = mode !== 'rgb' && !compare && Boolean(label);
     const channel = featured[scene.id].labels.indexOf(label);
     const alpha = mode === 'semantic' ? 1 : Number($('blend').value)/100;
-    const x = Math.round(256*Number($('wipe').value)/100);
     const description = 'Scene '+scene.id+', frame '+(frame+1)+' of '+count+', '+
       (query ? label+' text score' : $('display').selectedOptions[0].textContent);
     pending = request;
@@ -184,11 +182,10 @@
         compare ? img('baseline-'+chunk) : query ? img('scores-'+chunk) : null]);
       if (pending !== request) return;
       const t = frame%15, sx = (t%5)*256, sy = Math.floor(t/5)*256;
-      ctx.drawImage(im,sx,sy,256,256,0,0,256,256);
       if (compare) {
-        if (x) ctx.drawImage(extra,sx,sy,x,256,0,0,x,256);
-        if (x>0 && x<256) { ctx.fillStyle='white'; ctx.fillRect(x-1,0,2,256); }
+        paintComparison(im,sx,extra,sx,sy);
       } else {
+        ctx.drawImage(im,sx,sy,256,256,0,0,256,256);
         if (query) highlight(sx,sy,extra,channel);
         else if (mode !== 'rgb') {
           ctx.globalAlpha = alpha;
@@ -226,7 +223,7 @@
     $('query-control').hidden=m==='rgb'||compare;
     $('score-key').hidden=$('query-control').hidden || !$('query').value;
     document.querySelector('.label-key').hidden = m==='rgb' || compare || Boolean($('query').value);
-    $('mode-note').textContent = compare ? ('Left: WildRayZer. Right: SPAR. '+featured[scene.id].detail).trim() :
+    $('mode-note').textContent = compare ? ('Left: SPAR. Right: WildRayZer. '+featured[scene.id].detail).trim() :
       m==='rgb' ? 'Use the slider to change view.' :
       'Choose a label to highlight it.';
     draw();
@@ -272,7 +269,7 @@
     $('wipe').value = 50;
     status.textContent = 'Loading scene '+s+'...';
     $('query').replaceChildren(new Option('All labels',''),...featured[s].labels.map(n=>new Option(n,n)));
-    mask(); compareMasks(); updateMode();
+    mask(); updateMode();
     fetch(dir()+'track.json?v=2').then(r=>{if(!r.ok) throw Error();return r.json()}).then(data=>{
       if (scene !== selected) return;
       if (!Array.isArray(data) || data.length !== count+2 || !data.every(pose =>

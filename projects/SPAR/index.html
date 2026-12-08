@@ -13,8 +13,8 @@
   <link rel="canonical" href="https://dmucby.github.io/projects/SPAR/">
   <title>Dynamic-Robust Photometric-Semantic Reconstruction</title>
   <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/explorer.css?v=7">
-  <script src="assets/explorer.js?v=7" defer></script>
+  <link rel="stylesheet" href="assets/explorer.css?v=8">
+  <script src="assets/explorer.js?v=8" defer></script>
 </head>
 <body>
   <main>
@@ -125,12 +125,6 @@
 
     <section class="section container-wide video-section" id="videos">
       <h2>D-RE10K Scene Explorer</h2>
-      <section id="nvs-examples" aria-labelledby="nvs-title">
-        <h3 class="feature-title" id="nvs-title">Novel-view rendering</h3>
-        <div class="nvs-labels"><span>WildRayZer</span><span>SPAR</span><span>Observed target</span></div>
-        <figure><a href="assets/nvs-paper/arched-window-room.png"><img src="assets/nvs-paper/arched-window-room.png" width="519" height="172" alt="WildRayZer, SPAR and the observed arched-window room; compare the area beside the white sofa." loading="lazy"></a><figcaption>Arched-window room · Paper comparison</figcaption></figure>
-        <figure><a href="assets/nvs-paper/bright-living-room.png"><img src="assets/nvs-paper/bright-living-room.png" width="521" height="173" alt="WildRayZer, SPAR and the observed living room; compare the area between the doorway and sofa." loading="lazy"></a><figcaption>Bright living room · Paper comparison</figcaption></figure>
-      </section>
       <h3 class="feature-title">Interactive scenes</h3>
       <div class="scene-tabs" role="group" aria-label="Featured scenes">
         <button type="button" data-scene="28" data-start="0" data-labels="" aria-pressed="true"><img src="assets/six-28/3-spar-raw.png" alt="" width="60" height="60" loading="lazy">Teaser living room</button>
@@ -144,8 +138,8 @@
         <input type="range" id="six-frame" min="0" max="5" value="0" step="1">
         <output id="six-counter" for="six-frame"></output>
         <div class="still-row">
-          <figure data-target="wildrayzer"><figcaption>WildRayZer</figcaption></figure>
           <figure data-target="spar-raw"><figcaption>SPAR</figcaption></figure>
+          <figure data-target="wildrayzer"><figcaption>WildRayZer</figcaption></figure>
           <figure data-target="observed"><figcaption>Observed target</figcaption></figure>
         </div>
         <label>Input overlay <select id="six-mask"><option value="original">None</option><option value="spar_overlay">SPAR motion mask</option><option value="wildrayzer_overlay">WildRayZer motion mask</option><option value="annotated_overlay">Ground truth</option></select></label>
@@ -173,7 +167,7 @@
         </aside>
         <div class="transport"><button id="play" type="button">Play</button><label for="frame" class="sr-only">Trajectory frame</label><input type="range" id="frame" min="0" max="145" value="0"><output id="counter" for="frame">1 / 146</output></div>
         <aside class="tools">
-          <label>Display <select id="display"><option value="rgb" selected>SPAR RGB</option><option value="compare">WildRayZer / SPAR</option><option value="overlay">Semantic overlay</option><option value="semantic">Semantics only</option></select></label>
+          <label>Display <select id="display"><option value="rgb" selected>SPAR RGB</option><option value="compare">SPAR / WildRayZer</option><option value="overlay">Semantic overlay</option><option value="semantic">Semantics only</option></select></label>
           <label id="blend-control" hidden>Opacity <input id="blend" type="range" min="0" max="100" value="52"></label>
           <label id="wipe-control" hidden>Split position <input id="wipe" type="range" min="0" max="100" value="50"></label>
           <label id="query-control" hidden>Text query <select id="query"></select></label>
@@ -190,13 +184,6 @@
             <small>Common predicted labels, not ground truth.</small>
           </details>
         </aside>
-      </div>
-      <div id="mask-compare" role="group" aria-label="Input motion-mask overlays">
-        <div class="mask-grid">
-          <figure data-layer="wild-mask"><figcaption>WildRayZer</figcaption><img alt="WildRayZer overlays on input one and input two" width="512" height="256"></figure>
-          <figure data-layer="masks"><figcaption>SPAR</figcaption><img alt="Raw SPAR overlays on input one and input two" width="512" height="256"></figure>
-          <figure data-layer="gt-mask"><figcaption>Ground truth</figcaption><img alt="Annotated motion in input one and input two" width="512" height="256"></figure>
-        </div>
       </div>
       </div>
     </section>

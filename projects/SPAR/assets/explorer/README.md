@@ -1,6 +1,6 @@
 # Featured comparisons
 
-The first interactive scene is the window-side living room from the paper teaser. The teaser's two inputs are dataset frames 0 and 19; its four SPAR RGB panels correspond to targets 3, 5, 8 and 11. The upper row of the paper teaser is LSM, not WildRayZer. No panels from that row are used as WildRayZer results. The other three interactive scenes illustrate motion masks selected from the 76-clip two-input evaluation, not average performance. The separate [paper rendering examples](../nvs-paper/README.md) show both methods next to the observed target.
+The first interactive scene is the window-side living room from the paper teaser. The teaser's two inputs are dataset frames 0 and 19; its four SPAR RGB panels correspond to targets 3, 5, 8 and 11. The upper row of the paper teaser is LSM, not WildRayZer. No panels from that row are used as WildRayZer results. The other three interactive scenes illustrate motion masks selected from the 76-clip two-input evaluation, not average performance.
 
 | Scene | Source clip | SPAR mask IoU (input 1 / 2) | WildRayZer mask IoU (input 1 / 2) |
 | --- | --- | --- | --- |
@@ -21,4 +21,4 @@ The teaser tab shows the six actual target frames (3, 5, 8, 11, 14, 16), with lo
 
 For the other three interactive scenes, both methods use the same two input images, six reference views and interpolation fractions, but estimate their own cameras. The six targets are views 1, 30, 59, 88, 117 and 146 in each trajectory. Intermediate views have no corresponding ground-truth scores.
 
-For RGB and comparison playback, a single 24 fps stream packs WildRayZer on the left and SPAR on the right, each at its original 256 x 256 resolution. The viewer falls back to the image sheets when this playback mode is unsupported. Stepping, scrubbing, and semantic queries use the original frame sheets. Semantic overlays show predicted labels, not annotations. Query maps contain three channels from a softmax over all 24 prompts; the camera sketch uses SPAR's estimated poses and intrinsics.
+The RGB comparison displays SPAR on the left and WildRayZer on the right. The original 24 fps stream is unchanged: its first 256 x 256 tile stores WildRayZer and its second stores SPAR. The viewer falls back to the image sheets when this playback mode is unsupported. Stepping, scrubbing, and semantic queries use the original frame sheets. Semantic overlays show predicted labels, not annotations. Query maps contain three channels from a softmax over all 24 prompts; the camera sketch uses SPAR's estimated poses and intrinsics.
