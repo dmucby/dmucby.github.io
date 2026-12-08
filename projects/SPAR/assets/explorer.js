@@ -6,11 +6,12 @@
   const sc = seg.getContext('2d', {willReadFrequently: true});
   const tabs = [...document.querySelectorAll('[data-scene]')];
   const featured = Object.fromEntries(tabs.map(({dataset: d}) =>
-    [d.scene, {labels:d.labels.split(','), start:Number(d.start), detail:d.detail}]));
+    [d.scene, {labels:d.labels.split(','), start:Number(d.start), detail:d.detail || ''}]));
   const count = 146;
   const track = $('track'), trackLabel = track.getAttribute('aria-label');
   const slider = $('frame'), counter = $('counter'), status = $('view-state');
-  let scene, renderedFrame = null, pending = null, last = 0, raf = null;
+  let scene, renderedFrame = null, pending = null, last = 0, raf = null, stream = null, playQueued = false;
+  const fps = 24, weight = Array.from({length:256}, (_,i)=>Math.sqrt(i/255));
   const cache = new Map();
   const dir = () => 'assets/explorer/scene-' + scene.id + '/';
   function img(name) {
@@ -18,7 +19,7 @@
     if (!cache.has(url)) {
       const p = new Promise((resolve,reject) => {
         const im = new Image();
-        im.onload = () => resolve(im);
+        im.onload = () => im.decode ? im.decode().then(()=>resolve(im),reject) : resolve(im);
         im.onerror = () => reject(new Error(url));
         im.src = url;
       });
@@ -29,6 +30,13 @@
     return cache.get(url);
   }
   function stop() {
+    playQueued=false;
+    if (stream) {
+      const {video, callback} = stream;
+      stream = null;
+      if (callback != null) video.cancelVideoFrameCallback(callback);
+      video.pause();
+    }
     if (raf !== null) cancelAnimationFrame(raf);
     raf = null; $('play').textContent = 'Play';
     if (pending && pending.playback) {
@@ -37,8 +45,68 @@
       status.textContent = '';
     }
   }
+  function prepareVideo() {
+    if (scene.videoFailed) return null;
+    if (scene.video) return scene.video;
+    const v = document.createElement('video');
+    if (!v.requestVideoFrameCallback || !v.canPlayType('video/mp4; codecs="avc1.42E01E"')) return null;
+    v.muted = true; v.playsInline = true; v.loop = true; v.preload = 'auto';
+    v.src = dir()+'playback.mp4';
+    scene.video = v;
+    return v;
+  }
+  function publish(frame, description) {
+    renderedFrame = frame;
+    camera(); setSlider(frame);
+    counter.value = (frame+1)+' / '+count;
+    canvas.dataset.frame = String(frame);
+    canvas.setAttribute('aria-label', description);
+    if (status.textContent) status.textContent = '';
+  }
+  function paintVideo(video) {
+    ctx.drawImage(video,256,0,256,256,0,0,256,256);
+    if ($('display').value !== 'compare') return;
+    const x = Math.round(256*Number($('wipe').value)/100);
+    if (x) ctx.drawImage(video,0,0,x,256,0,0,x,256);
+    if (x>0 && x<256) { ctx.fillStyle='white'; ctx.fillRect(x-1,0,2,256); }
+  }
+  function startAtlas() {
+    if ($('play').textContent==='Pause' && raf !== null) return;
+    last=performance.now(); $('play').textContent='Pause';
+    raf=requestAnimationFrame(tick);
+  }
+  function startPlay() {
+    const mode = $('display').value, v = (mode==='compare'||mode==='rgb') && prepareVideo();
+    if (!v || renderedFrame===null) { if (renderedFrame===null) draw(); startAtlas(); return; }
+    const owner = scene, run = stream = {video:v, callback:null, ready:false};
+    $('play').textContent='Pause';
+    const fallback = () => {
+      if (stream!==run) return;
+      stop(); owner.videoFailed=true; startAtlas();
+    };
+    const begin = () => {
+      if (stream!==run) return;
+      const start = renderedFrame / fps;
+      if (Math.abs(v.currentTime-start) > .5/fps) v.currentTime=start;
+      const present = (_, meta) => {
+        if (stream!==run) return;
+        if (!v.seeking) {
+          const frame=Math.min(count-1,Math.round(meta.mediaTime*fps));
+          paintVideo(v); run.ready=true;
+          publish(frame,'Scene '+scene.id+', frame '+(frame+1)+' of '+count+', '+$('display').selectedOptions[0].textContent);
+        }
+        run.callback=v.requestVideoFrameCallback(present);
+      };
+      run.callback=v.requestVideoFrameCallback(present);
+      v.play().catch(fallback);
+    };
+    v.onerror=fallback;
+    if (v.error) fallback();
+    else if (v.readyState>=1) begin();
+    else v.onloadedmetadata=begin;
+  }
   function tick(time) {
-    const step = 1000/24;
+    const step = 1000/fps;
     if (!pending && renderedFrame !== null && time-last >= step) {
       last = time - (time-last)%step;
       draw((renderedFrame+1)%count, true);
@@ -47,25 +115,39 @@
   }
   function mask() {
     for (const el of document.querySelectorAll('.input-pair span')) {
-      el.style.backgroundImage = 'url("' + dir() + ($('mask').checked ? 'masks' : 'inputs') + '.webp")';
+      el.style.backgroundImage = 'url("' + dir() + $('mask').value + '.webp")';
+    }
+  }
+  function compareMasks() {
+    if (!$('mask-compare').open) return;
+    for (const fig of $('mask-compare').querySelectorAll('[data-layer]')) {
+      fig.querySelector('img').src=dir()+fig.dataset.layer+'.webp';
     }
   }
   function camera() {
     const poses = scene.poses;
     if (!poses || renderedFrame === null) return;
-    const poly = (points,color,width) => '<polyline fill="none" stroke="' + color + '" stroke-width="' + width + '" points="' + points.map(v=>v.join(',')).join(' ') + '"/>';
-    const frustum = (points,color) => poly([points[1],points[2],points[3],points[4],points[1]],color,1.2) +
-      points.slice(1).map(v=>poly([points[0],v],color,1)).join('');
-    track.innerHTML = poly(poses.slice(2).map(v=>v[0]),'#667781',1.5) +
-      frustum(poses[0],'#23739e') + frustum(poses[1],'#23739e') + frustum(poses[renderedFrame+2],'#c04a19');
-    track.setAttribute('aria-label', trackLabel);
+    const geometry = ([o,a,b,c,d]) => [[a,b,c,d,a],[o,a],[o,b],[o,c],[o,d]].map(s=>s.join(' '));
+    if (!scene.frusta) {
+      const line = (points,color,width) => {
+        const el=document.createElementNS('http://www.w3.org/2000/svg','polyline');
+        el.setAttribute('fill','none'); el.setAttribute('stroke',color); el.setAttribute('stroke-width',width);
+        el.setAttribute('points',points); track.appendChild(el); return el;
+      };
+      line(poses.slice(2).map(p=>p[0]).join(' '),'#667781',1.5);
+      for (const p of poses.slice(0,2)) geometry(p).forEach((s,i)=>line(s,'#23739e',i?1:1.2));
+      scene.frusta=poses.slice(2).map(geometry);
+      scene.current=scene.frusta[0].map((s,i)=>line(s,'#c04a19',i?1:1.2));
+      track.setAttribute('aria-label',trackLabel);
+    }
+    scene.frusta[renderedFrame].forEach((s,i)=>scene.current[i].setAttribute('points',s));
   }
   function highlight(sx,sy,im,channel) {
     sc.drawImage(im,sx/4,sy/4,64,64,0,0,256,256);
     const pixels = sc.getImageData(0,0,256,256).data;
     const dst = ctx.getImageData(0,0,256,256), rgb = dst.data, col = [253,177,38];
     for (let i=0;i<rgb.length;i+=4) {
-      const v = Math.sqrt(pixels[i+channel]/255);
+      const v = weight[pixels[i+channel]];
       for (let c=0;c<3;c++) rgb[i+c] = rgb[i+c]*(.4+.6*v)*(1-v)+col[c]*v;
     }
     ctx.putImageData(dst,0,0);
@@ -105,15 +187,11 @@
           ctx.globalAlpha = 1;
         }
       }
-      renderedFrame = frame;
-      camera(); setSlider(frame);
-      counter.value = (frame+1)+' / '+count;
-      canvas.dataset.frame = String(frame);
-      canvas.setAttribute('aria-label', description);
-      if (status.textContent) status.textContent = '';
-      if (raf !== null && t >= 7 && chunk < Math.floor((count-1)/15)) {
+      publish(frame,description);
+      if ((raf !== null || (mode!=='rgb' && !compare)) && (t===0 || t>=7)) {
+        const next=(chunk+1)%Math.ceil(count/15);
         for (const stem of ['frames', ...(compare ? ['baseline'] : query ? ['scores'] : [])])
-          img(stem+'-'+(chunk+1)).catch(()=>{});
+          img(stem+'-'+next).catch(()=>{});
       }
     } catch {
       if (pending === request) {
@@ -125,6 +203,10 @@
       if (pending === request) {
         pending = null;
         canvas.setAttribute('aria-busy', 'false');
+        if (playQueued) {
+          playQueued=false;
+          if (!status.textContent) startPlay();
+        }
       }
     }
   }
@@ -135,13 +217,16 @@
     $('query-control').hidden=m==='rgb'||compare;
     $('score-key').hidden=$('query-control').hidden || !$('query').value;
     document.querySelector('.label-key').hidden = m==='rgb' || compare || Boolean($('query').value);
-    $('mode-note').textContent = compare ? 'Left: WildRayZer. Right: SPAR. '+featured[scene.id].detail :
+    $('mode-note').textContent = compare ? ('Left: WildRayZer. Right: SPAR. '+featured[scene.id].detail).trim() :
       m==='rgb' ? 'Drag to change view.' :
       'Choose a label to highlight it.';
     draw();
   }
   function choose(s) {
     stop();
+    if (scene?.video) {
+      const v=scene.video; v.onerror=null; v.onloadedmetadata=null; v.removeAttribute('src'); v.load();
+    }
     const selected = scene = {id:s, poses:null};
     renderedFrame = null; cache.clear();
     track.replaceChildren(); track.setAttribute('aria-label', 'Camera path loading');
@@ -152,7 +237,7 @@
     status.textContent = 'Loading scene '+s+'...';
     for (const btn of tabs) btn.setAttribute('aria-pressed', String(btn.dataset.scene===s));
     $('query').replaceChildren(new Option('All labels',''),...featured[s].labels.map(n=>new Option(n,n)));
-    mask(); updateMode();
+    mask(); compareMasks(); updateMode();
     fetch(dir()+'track.json?v=2').then(r=>{if(!r.ok) throw Error();return r.json()}).then(data=>{
       if (scene !== selected) return;
       if (!Array.isArray(data) || data.length !== count+2 || !data.every(pose =>
@@ -165,21 +250,26 @@
   slider.oninput=()=>{stop();setSlider(Number(slider.value));draw();};
   $('display').onchange=()=>{stop();updateMode();};
   $('query').onchange=updateMode; $('mask').onchange=mask;
-  $('blend').oninput=()=>draw(); $('wipe').oninput=()=>draw();
+  $('mask-compare').ontoggle=compareMasks;
+  $('blend').oninput=()=>draw();
+  $('wipe').oninput=()=>{ if (stream?.ready) paintVideo(stream.video); else if (!stream) draw(); };
   function wipe(e) {
     if ($('display').value!=='compare') return;
     const box=canvas.getBoundingClientRect();
-    $('wipe').value=Math.max(0,Math.min(100,(e.clientX-box.left)*100/box.width));draw();
+    $('wipe').value=Math.max(0,Math.min(100,(e.clientX-box.left)*100/box.width));$('wipe').oninput();
   }
   canvas.onpointerdown=e=>{if($('display').value==='compare'){canvas.setPointerCapture(e.pointerId);wipe(e);}};
   canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))wipe(e);};
   canvas.setAttribute('role','img');
   counter.setAttribute('aria-live','off'); // Playback updates this output up to 24 times a second.
   $('play').setAttribute('aria-controls','view frame');
+  const warmPlay = () => { if (['rgb','compare'].includes($('display').value)) prepareVideo(); };
+  $('play').addEventListener('pointerenter',warmPlay);
+  $('play').addEventListener('focus',warmPlay);
   $('play').onclick=()=>{
-    if (raf !== null) { stop(); return; }
-    if (!pending && (renderedFrame === null || status.textContent)) draw();
-    last=performance.now(); $('play').textContent='Pause'; raf=requestAnimationFrame(tick);
+    if (raf !== null || stream || playQueued) { stop(); draw(); return; }
+    if (pending) { playQueued=true; $('play').textContent='Pause'; return; }
+    startPlay();
   };
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
   const walkthrough=document.querySelector('.walkthrough');

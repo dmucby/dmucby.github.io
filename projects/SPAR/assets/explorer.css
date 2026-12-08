@@ -7,6 +7,7 @@
 #in-the-wild a { cursor: zoom-in; }
 #in-the-wild img { width: 100%; height: auto; }
 #videos { max-width: 872px; }
+.explorer-intro { margin: -.6rem auto .8rem; text-align: center; color: var(--muted); font-size: .86rem; }
 .scene-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; margin: 1.2rem 0; }
 #videos button, #videos select { font: inherit; color: var(--ink); background: white; border: 1px solid #b7bfc5; border-radius: 3px; }
 #videos button { cursor: pointer; }
@@ -27,6 +28,14 @@
 .studio label { font-size: .86rem; }
 .studio input, .studio select { accent-color: #204b67; }
 .mask-control { display: block; margin-top: .45rem; }
+.mask-control select { max-width: 100%; }
+#mask-compare { margin: .85rem auto .45rem; text-align: center; }
+#mask-compare summary { cursor: pointer; color: var(--link); }
+.mask-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .6rem; margin-top: .5rem; }
+.mask-grid figure { margin: 0; }
+.mask-grid figcaption { font-size: .83rem; }
+.mask-grid img { width: 100%; height: auto; }
+@media (max-width: 520px) { .mask-grid { grid-template-columns: minmax(0, 280px); justify-content: center; } }
 .mask-control span, .camera-key, #mode-note { color: var(--muted); }
 #track { display: block; width: 100%; height: auto; aspect-ratio: 210 / 130; background: #f5f7f8; }
 .camera-key { display: flex; flex-wrap: wrap; gap: .2rem .7rem; margin: .35rem 0; font-size: .76rem; }

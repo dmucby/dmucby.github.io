@@ -13,8 +13,8 @@
   <link rel="canonical" href="https://dmucby.github.io/projects/SPAR/">
   <title>Dynamic-Robust Photometric-Semantic Reconstruction</title>
   <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/explorer.css?v=4">
-  <script src="assets/explorer.js?v=4" defer></script>
+  <link rel="stylesheet" href="assets/explorer.css?v=5">
+  <script src="assets/explorer.js?v=5" defer></script>
 </head>
 <body>
   <main>
@@ -118,17 +118,18 @@
 
     <section class="section container-wide video-section" id="videos">
       <h2>D-RE10K Scene Explorer</h2>
+      <p class="explorer-intro">Four examples selected for motion-mask accuracy. Novel views can still contain residual people.</p>
       <div class="scene-tabs" role="group" aria-label="Featured scenes">
-        <button type="button" data-scene="21" data-start="29" data-labels="Floor,Wall,Window" data-detail="Look at the stair rail." aria-pressed="true"><img src="assets/explorer/scene-21/preview.webp" alt="" width="60" height="60" loading="lazy">Stair-rail loft</button>
-        <button type="button" data-scene="19" data-start="87" data-labels="Table,Counter,Floor" data-detail="Look at the overhead light and table corner." aria-pressed="false"><img src="assets/explorer/scene-19/preview.webp" alt="" width="60" height="60" loading="lazy">Billiards room</button>
-        <button type="button" data-scene="22" data-start="145" data-labels="Counter,Cabinet,Window" data-detail="Look at the objects behind the cooktop." aria-pressed="false"><img src="assets/explorer/scene-22/preview.webp" alt="" width="60" height="60" loading="lazy">Kitchen island</button>
-        <button type="button" data-scene="23" data-start="0" data-labels="Table,Window,Floor" data-detail="Look at the vase on the coffee table." aria-pressed="false"><img src="assets/explorer/scene-23/preview.webp" alt="" width="60" height="60" loading="lazy">Fireplace lounge</button>
+        <button type="button" data-scene="24" data-start="87" data-labels="Wall,Floor,Person" aria-pressed="true"><img src="assets/explorer/scene-24/preview.webp" alt="" width="60" height="60" loading="lazy">Indoor pool</button>
+        <button type="button" data-scene="25" data-start="145" data-labels="Floor,Wall,Window" aria-pressed="false"><img src="assets/explorer/scene-25/preview.webp" alt="" width="60" height="60" loading="lazy">Sunlit living room</button>
+        <button type="button" data-scene="26" data-start="58" data-labels="Wall,Floor,Door" aria-pressed="false"><img src="assets/explorer/scene-26/preview.webp" alt="" width="60" height="60" loading="lazy">Brick hallway</button>
+        <button type="button" data-scene="27" data-start="29" data-labels="Sky,Person,Floor" aria-pressed="false"><img src="assets/explorer/scene-27/preview.webp" alt="" width="60" height="60" loading="lazy">Garden path</button>
       </div>
       <div class="studio">
         <aside class="observations">
           <h3>Input views</h3>
           <div class="input-pair"><span role="img" aria-label="First input view"></span><span role="img" aria-label="Second input view"></span></div>
-          <label class="mask-control"><input type="checkbox" id="mask"> Show motion mask <span>(orange)</span></label>
+          <label class="mask-control">Input overlay <select id="mask"><option value="inputs">None</option><option value="masks">SPAR motion mask</option><option value="wild-mask">WildRayZer motion mask</option><option value="gt-mask">Ground truth</option></select></label>
         </aside>
         <div class="viewer">
           <h3>Novel view</h3>
@@ -140,7 +141,7 @@
           <svg id="track" viewBox="0 0 210 130" role="img" aria-label="Camera path with two input cameras and the current synthesized view"></svg>
           <p class="camera-key"><span>Input</span> <span>Novel view</span></p>
         </aside>
-        <div class="transport"><button id="play" type="button">Play</button><label for="frame" class="sr-only">Trajectory frame</label><input type="range" id="frame" min="0" max="145" value="29"><output id="counter" for="frame">30 / 146</output></div>
+        <div class="transport"><button id="play" type="button">Play</button><label for="frame" class="sr-only">Trajectory frame</label><input type="range" id="frame" min="0" max="145" value="87"><output id="counter" for="frame">88 / 146</output></div>
         <aside class="tools">
           <label>Display <select id="display"><option value="compare" selected>WildRayZer / SPAR</option><option value="rgb">RGB</option><option value="overlay">Semantic overlay</option><option value="semantic">Semantics only</option></select></label>
           <label id="blend-control" hidden>Opacity <input id="blend" type="range" min="0" max="100" value="52"></label>
@@ -160,9 +161,17 @@
           </details>
         </aside>
       </div>
+      <details id="mask-compare">
+        <summary>Compare motion masks</summary>
+        <div class="mask-grid">
+          <figure data-layer="wild-mask"><figcaption>WildRayZer</figcaption><img alt="WildRayZer overlays on input one and input two" width="512" height="256"></figure>
+          <figure data-layer="masks"><figcaption>SPAR</figcaption><img alt="Raw SPAR overlays on input one and input two" width="512" height="256"></figure>
+          <figure data-layer="gt-mask"><figcaption>Ground truth</figcaption><img alt="Annotated motion in input one and input two" width="512" height="256"></figure>
+        </div>
+      </details>
       <details class="walkthrough">
         <summary>Watch all four comparisons (24 seconds)</summary>
-        <video controls muted playsinline preload="none" width="528" height="296" poster="assets/explorer/highlights-four.webp" aria-label="Four D-RE10K scenes: WildRayZer on the left, SPAR on the right" src="assets/explorer/highlights-four.mp4"></video>
+        <video controls muted playsinline preload="none" width="528" height="296" poster="assets/explorer/highlights-masks.webp" aria-label="Four D-RE10K scenes: WildRayZer on the left, SPAR on the right" src="assets/explorer/highlights-masks.mp4"></video>
       </details>
     </section>
 
